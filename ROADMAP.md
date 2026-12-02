@@ -1,0 +1,83 @@
+# ARGUS Roadmap
+
+Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified · `[!]` blocked.
+
+## M1 — Performance and responsiveness
+
+- [~] Demand-driven Cesium rendering, lazy grid creation, bounded hover picking,
+  and production diagnostics gating are implemented and preview-checked.
+- [ ] Record representative desktop/mobile performance baselines; no FPS
+  improvement is claimed without measurements.
+- [ ] Audit major React render paths and long tasks.
+
+## M2 — AURORA interface
+
+- [~] Mission HUD, responsive layout, status bar, demo-data labeling, and UTC
+  controls have been polished.
+- [ ] Complete and verify inspector drag/resize, keyboard navigation, persisted
+  sidebar state, and panel overlap management.
+
+## M3 — Living Earth
+
+- [~] Cesium illumination follows the shared mission UTC through JulianDate.
+- [ ] Independently validate solar-position accuracy and add deliberate
+  day/night controls.
+- [ ] Evaluate licensed cloud imagery, atmosphere improvements, star catalog,
+  Moon context, and optional idle-camera behavior.
+
+## M4 — Satellite intelligence
+
+- [ ] Select an attributed public TLE source and document terms/rate limits.
+- [ ] Add robust TLE parsing and a validated SGP4 propagator.
+- [ ] Implement scalable markers, search, inspector details, and ground tracks.
+- [ ] Keep all unconnected targets clearly labeled as demonstrations.
+
+## M5 — Mission time
+
+- [x] One shared clock drives UTC display, scrub, pause/resume, 1×/60×/3600×
+  playback, reset-to-live, and Cesium scene time. Browser-verified on the
+  production build preview.
+- [ ] Connect future propagation, ground tracks, and environmental layers to
+  the same clock.
+- [ ] Add focused automated clock tests when a test runner is introduced.
+
+## M6–M11 — Intelligence and integrations
+
+- [ ] Orbital analysis and pass prediction.
+- [ ] Weather provider, forecasts, attribution, and freshness.
+- [ ] Aircraft provider adapter and honest unavailable-data states.
+- [ ] Maritime provider architecture; no fabricated live feed.
+- [ ] Ground-station, infrastructure, drone, and IoT interfaces.
+- [ ] Deterministic situational-awareness tools before optional AI providers.
+
+## M12–M16 — Control, providers, diagnostics, persistence
+
+- [~] Existing command palette and core commands are present.
+- [ ] Add verified mission actions, provider abstractions, reliable diagnostics,
+  and persistence for mission time/preferences as justified.
+- [ ] Keep diagnostics truthful and gated in production.
+
+## M17–M20 — Product quality, accessibility, security, deployment
+
+- [~] Responsive HUD and reduced-motion behavior exist; continue cross-device
+  keyboard and accessibility checks as features land.
+- [ ] Review external inputs, storage, dependency advisories, and security
+  boundaries before adding providers or server-side capabilities.
+- [x] Vite/Cloudflare Workers Static Assets configuration is present.
+- [ ] Verify each new production deployment from Cloudflare's build result.
+
+## M21–M22 — Testing and handoff
+
+- [~] Build, lint, production-preview browser checks, and handoff documents
+  are maintained.
+- [ ] Add focused automated tests for pure calculations, clock transitions,
+  provider parsing, and critical lifecycle regressions.
+- [ ] Keep screenshots, dependency attribution, and every feature status
+  synchronized with verified behavior.
+
+## Current priority
+
+The shared mission clock is implemented on `feature/odyssey-mission-time`.
+Next, profile performance on representative hardware, validate the actual
+Cesium solar response, then implement a small, genuinely sourced satellite
+catalog slice with tested propagation rather than adding simulated feeds.

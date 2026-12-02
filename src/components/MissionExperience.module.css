@@ -9,7 +9,8 @@
 }
 
 .experience button,
-.experience input {
+.experience input,
+.experience select {
   pointer-events: auto;
 }
 
@@ -271,6 +272,48 @@
   font-variant-numeric: tabular-nums;
 }
 
+.timePlayback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+}
+
+.timePlayback button,
+.timePlayback select {
+  min-height: 27px;
+  padding: 0 9px;
+  border: 1px solid rgba(131, 221, 255, 0.22);
+  border-radius: 7px;
+  background: rgba(131, 221, 255, 0.07);
+  color: #c9efff;
+  font: 9px var(--font-family-mono);
+}
+
+.timePlayback button[aria-pressed='true'] {
+  border-color: rgba(131, 221, 255, 0.46);
+  background: rgba(46, 143, 191, 0.2);
+}
+
+.timePlayback label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(176, 211, 233, 0.58);
+  font: 8px var(--font-family-mono);
+  letter-spacing: 0.08em;
+}
+
+.timePlayback select {
+  min-width: 62px;
+  cursor: pointer;
+}
+
+.timePlayback select option {
+  background: #0a1a2b;
+  color: #e5f6ff;
+}
+
 .timeSlider {
   display: block;
   width: 100%;
@@ -374,7 +417,8 @@
 }
 
 .experience button:focus-visible,
-.timeSlider:focus-visible {
+.timeSlider:focus-visible,
+.timePlayback select:focus-visible {
   outline: 2px solid #83d7ff;
   outline-offset: 3px;
 }
@@ -417,7 +461,7 @@
   }
 
   .missionCard {
-    top: clamp(340px, 48vh, 420px);
+    top: clamp(350px, 43vh, 390px);
     right: 16px;
     left: calc(var(--layout-sidebar-width) + 12px);
     width: auto;

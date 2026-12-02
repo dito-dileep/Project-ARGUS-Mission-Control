@@ -2,7 +2,14 @@ import type { Plugin } from '../../../core/plugin';
 import { ObjectRegistry } from '../objects/object-registry';
 import { registerOrbitCommands } from '../commands/orbit-commands';
 import { registerChronosCommands } from '../commands/chronos-commands';
-import { DEFAULT_ORBIT_CONFIGURATION, ORBIT_DIAGNOSTICS_SERVICE_ID, ORBIT_PLUGIN_ID, ORBIT_SERVICE_ID } from '../configuration/defaults';
+import {
+  DEFAULT_ORBIT_CONFIGURATION,
+  ORBIT_DIAGNOSTICS_SERVICE_ID,
+  ORBIT_PLUGIN_ID,
+  ORBIT_SERVICE_ID,
+  ORBIT_SIMULATION_LOOP_SERVICE_ID,
+  ORBIT_TIME_SERVICE_ID,
+} from '../configuration/defaults';
 import { PropagationService } from '../propagation/propagation-service';
 import { PropagationManager } from '../propagation/propagation-manager';
 import { FixedPositionPropagator } from '../propagation/fixed-position-propagator';
@@ -30,6 +37,7 @@ let simulationLoop: SimulationLoop | undefined;
 let timeService: TimeService | undefined;
 let visibilityService: VisibilityService | undefined;
 let cleanupCommands: (() => void) | undefined;
+let cleanupClockSubscription: (() => void) | undefined;
 
 export const orbitPlugin: Plugin = {
   id: ORBIT_PLUGIN_ID,
@@ -59,13 +67,17 @@ export const orbitPlugin: Plugin = {
     if (propagationManager) {
       simulationLoop.addSystem(new PropagationSimulationSystem(propagationManager, ctx.bus, ctx.logger));
     }
+    cleanupClockSubscription = simulationClock.subscribe(({ isPaused }) => {
+      if (isPaused) simulationLoop?.stop();
+      else simulationLoop?.start();
+    });
     timeService = new TimeService(simulationClock, ctx.bus, ctx.logger);
     visibilityService = new VisibilityService();
     ctx.services.register(ORBIT_SERVICE_ID, orbitRegistry);
     ctx.services.register('argus.orbit.propagation', propagationService);
     ctx.services.register('argus.orbit.propagation-manager', propagationManager);
-    ctx.services.register('argus.orbit.time', simulationClock);
-    ctx.services.register('argus.orbit.simulation-loop', simulationLoop);
+    ctx.services.register(ORBIT_TIME_SERVICE_ID, simulationClock);
+    ctx.services.register(ORBIT_SIMULATION_LOOP_SERVICE_ID, simulationLoop);
     ctx.services.register('argus.orbit.time-service', timeService);
     ctx.services.register('argus.orbit.coordinates', CoordinateTransformer);
     ctx.services.register('argus.orbit.visibility', visibilityService);
@@ -96,12 +108,16 @@ export const orbitPlugin: Plugin = {
         propagationCleanup();
       };
     })();
+    simulationClock.start();
     ctx.logger.info('Orbit object system started.');
   },
 
   stop(ctx): void {
     cleanupCommands?.();
     cleanupCommands = undefined;
+    cleanupClockSubscription?.();
+    cleanupClockSubscription = undefined;
+    simulationLoop?.stop();
     propagationService = undefined;
     propagationManager = undefined;
     simulationClock = undefined;
@@ -122,4 +138,10 @@ export const orbitPlugin: Plugin = {
   },
 };
 
-export { ORBIT_PLUGIN_ID, ORBIT_SERVICE_ID, ORBIT_DIAGNOSTICS_SERVICE_ID };
+export {
+  ORBIT_PLUGIN_ID,
+  ORBIT_SERVICE_ID,
+  ORBIT_DIAGNOSTICS_SERVICE_ID,
+  ORBIT_TIME_SERVICE_ID,
+  ORBIT_SIMULATION_LOOP_SERVICE_ID,
+};

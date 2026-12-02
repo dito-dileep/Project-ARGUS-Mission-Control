@@ -3,6 +3,11 @@ import { useCore } from '@core/state/hooks';
 import { RENDERER_SERVICE_ID, type RendererService } from '@core/rendering';
 import { GLOBE_SERVICE_ID, type GlobeService } from '@modules/globe/globe-plugin';
 import { asLayerId } from '@modules/globe/types/ids';
+import { ORBIT_TIME_SERVICE_ID } from '@modules/orbit/configuration/defaults';
+import {
+  SimulationClock,
+  type SimulationClockSnapshot,
+} from '@modules/orbit/time/simulation-clock';
 import styles from './MissionExperience.module.css';
 
 type Mission = {
@@ -37,28 +42,30 @@ function formatDate(date: Date): string {
 /** A lightweight operational layer: demo beacons, camera focus, and daylight controls. */
 export function MissionExperience(): React.JSX.Element {
   const core = useCore();
+  const clock = core.getServices().get<SimulationClock>(ORBIT_TIME_SERVICE_ID);
   const [selected, setSelected] = useState(MISSIONS[0].id);
   const [gridEnabled, setGridEnabled] = useState(false);
-  const [now, setNow] = useState(() => new Date());
   const [timeOffset, setTimeOffset] = useState(0);
   const [expanded, setExpanded] = useState(true);
+  const [clockSnapshot, setClockSnapshot] = useState<SimulationClockSnapshot>(() =>
+    clock?.getSnapshot() ?? {
+      currentTime: Date.now(),
+      isPaused: false,
+      accelerationFactor: 1,
+    },
+  );
   const activeMission = useMemo(() => MISSIONS.find((mission) => mission.id === selected) ?? MISSIONS[0], [selected]);
-  const displayTime = new Date(now.getTime() + timeOffset * 3_600_000);
+  const displayTime = new Date(clockSnapshot.currentTime);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (timeOffset !== 0) return undefined;
-    const timer = window.setInterval(() => {
-      core.getServices().get<RendererService>(RENDERER_SERVICE_ID)
-        ?.getService()
-        ?.setLighting({ utcSeconds: Date.now() / 1000 });
-    }, 60_000);
-    return () => window.clearInterval(timer);
-  }, [core, timeOffset]);
+    if (!clock) return undefined;
+    setClockSnapshot(clock.getSnapshot());
+    return clock.subscribe((snapshot) => {
+      setClockSnapshot(snapshot);
+      const offsetFromLive = (snapshot.currentTime - Date.now()) / 3_600_000;
+      setTimeOffset(Math.round(Math.min(12, Math.max(-12, offsetFromLive)) * 4) / 4);
+    });
+  }, [clock]);
 
   useEffect(() => {
     const renderer = core.getServices().get<RendererService>(RENDERER_SERVICE_ID);
@@ -101,9 +108,15 @@ export function MissionExperience(): React.JSX.Element {
 
   const setDaylightOffset = (offset: number): void => {
     setTimeOffset(offset);
-    core.getServices().get<RendererService>(RENDERER_SERVICE_ID)
-      ?.getService()
-      ?.setLighting({ utcSeconds: (Date.now() + offset * 3_600_000) / 1000 });
+    clock?.setTime(Date.now() + offset * 3_600_000);
+    clock?.pause();
+  };
+
+  const resetLiveTime = (): void => {
+    setTimeOffset(0);
+    clock?.setSpeed(1);
+    clock?.setTime(Date.now());
+    clock?.resume();
   };
 
   return (
@@ -142,8 +155,30 @@ export function MissionExperience(): React.JSX.Element {
           </div>
           <div className={styles.timeControl}>
             <div className={styles.timeHeader}>
-              <span>DAYLIGHT / UTC</span>
+              <span>MISSION TIME / UTC</span>
               <time dateTime={displayTime.toISOString()}>{formatTime(displayTime)}Z</time>
+            </div>
+            <div className={styles.timePlayback}>
+              <button
+                type="button"
+                onClick={() => (clockSnapshot.isPaused ? clock?.resume() : clock?.pause())}
+                aria-label={clockSnapshot.isPaused ? 'Resume simulation clock' : 'Pause simulation clock'}
+                aria-pressed={!clockSnapshot.isPaused}
+              >
+                {clockSnapshot.isPaused ? 'RESUME' : 'PAUSE'}
+              </button>
+              <label>
+                <span>RATE</span>
+                <select
+                  aria-label="Simulation speed"
+                  value={clockSnapshot.accelerationFactor}
+                  onChange={(event) => clock?.setSpeed(Number(event.currentTarget.value))}
+                >
+                  <option value={1}>1×</option>
+                  <option value={60}>60×</option>
+                  <option value={3600}>3600×</option>
+                </select>
+              </label>
             </div>
             <input
               className={styles.timeSlider}
@@ -152,20 +187,20 @@ export function MissionExperience(): React.JSX.Element {
               max="12"
               step="0.25"
               value={timeOffset}
-              aria-label="Shift daylight time from live UTC"
+              aria-label="Scrub simulation time relative to live UTC"
               aria-valuetext={`${timeOffset === 0 ? 'Live' : `${timeOffset > 0 ? '+' : ''}${timeOffset} hours`} · ${formatDate(displayTime)} ${formatTime(displayTime)} UTC`}
               onChange={(event) => setDaylightOffset(Number(event.currentTarget.value))}
             />
             <div className={styles.timeScale}>
               <span>−12H</span><span>NOW</span><span>+12H</span>
-              <button type="button" onClick={() => setDaylightOffset(0)} disabled={timeOffset === 0}>LIVE</button>
+              <button type="button" onClick={resetLiveTime}>LIVE</button>
             </div>
           </div>
         </>}
       </aside>
 
       <div className={styles.telemetry}>
-        <div className={styles.readout}><span>UTC</span><strong>{formatTime(displayTime)}</strong><small>{formatDate(displayTime)}</small></div>
+        <div className={styles.readout}><span>SIMULATION UTC</span><strong>{formatTime(displayTime)}</strong><small>{formatDate(displayTime)}</small></div>
         <div className={styles.readout}><span>DEMO SIGNAL</span><strong>NOMINAL</strong><small>SIMULATED FEED</small></div>
         <div className={styles.readout}><span>DEMO TARGETS</span><strong>03</strong><small>STATIC ORBITAL SAMPLE</small></div>
       </div>

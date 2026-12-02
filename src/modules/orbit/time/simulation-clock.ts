@@ -64,7 +64,11 @@ export class SimulationClock implements SimulationClockLike {
   }
 
   public setAcceleration(factor: number): void {
+    if (!Number.isFinite(factor) || factor < 0) {
+      throw new RangeError('Simulation speed must be a finite, non-negative number.');
+    }
     this.accelerationFactor = Math.max(0, factor);
+    this.notify();
   }
 
   public getAccelerationFactor(): number {
@@ -110,6 +114,9 @@ export class SimulationClock implements SimulationClockLike {
   }
 
   public setTime(time: number): void {
+    if (!Number.isFinite(time)) {
+      throw new RangeError('Simulation time must be a finite timestamp.');
+    }
     const previous = this._currentTime;
     this._currentTime = time;
     this._deltaTime = Math.max(0, time - previous);
@@ -145,9 +152,17 @@ export class SimulationClock implements SimulationClockLike {
   }
 
   public reset(): void {
+    const previous = this._currentTime;
     this._currentTime = this.startedAt ?? this._currentTime;
     this.paused = true;
     this._deltaTime = 0;
+    const event: SimulationTimeChangedEvent = {
+      kind: 'orbit:simulation:time-changed',
+      oldTime: previous,
+      newTime: this._currentTime,
+      isJump: true,
+    };
+    this.bus?.publish(asEventName('orbit:simulation:time-changed'), event);
     this.notify();
   }
 

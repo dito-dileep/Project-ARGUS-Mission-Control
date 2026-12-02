@@ -1,0 +1,18 @@
+# Changelog
+
+## Unreleased
+
+- Added one shared UTC mission clock with pause/resume, time scrubbing,
+  accelerated playback, and reset-to-live controls.
+- Connected clock lifecycle to the simulation loop; it now advances only
+  while playback is active.
+- Made the ARGUS clock authoritative for Cesium scene time.
+- Updated architecture, engineering notes, roadmap, project status, and AI
+  handoff to describe verified behavior and remaining work.
+
+## 2026-12-02
+
+- Polished the mission HUD, responsive status/navigation, and concise README.
+- Reduced idle renderer work with request-render mode, lazy grid creation,
+  throttled hover picking, and production diagnostics gating.
+- Repaired the npm lockfile for clean installs in the earlier deployment fix.

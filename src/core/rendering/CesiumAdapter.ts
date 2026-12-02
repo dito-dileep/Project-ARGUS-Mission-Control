@@ -121,6 +121,7 @@ export class CesiumAdapter implements RendererInterface {
       requestRenderMode: true,
       maximumRenderTimeChange: 60,
     });
+    this.viewer.clock.shouldAnimate = false;
 
     // Earth content is theme-independent — fixed deep-space backdrop.
     this.viewer.scene.backgroundColor = Color.fromCssColorString('#000000');

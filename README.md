@@ -13,7 +13,7 @@
 
 <p align="center">
   <b>A quiet, interactive mission-control view of Earth.</b><br />
-  Explore a Cesium globe, inspect demo orbital tracks, scrub daylight, and move through space with a focused interface.
+  Explore a Cesium globe, inspect demonstration targets, and control mission time through a focused interface.
 </p>
 
 <p align="center">
@@ -23,7 +23,8 @@
 <p align="center">
   <a href="#launch">Launch locally</a> ·
   <a href="#experience">Explore the experience</a> ·
-  <a href="#deploy">Deploy</a>
+  <a href="#deploy">Deploy</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
 </p>
 
 ---
@@ -31,7 +32,7 @@
 ## Experience
 
 - **Explore Earth** — pan, zoom, and fly between orbital demonstration targets.
-- **Scrub daylight** — shift the UTC time up to 12 hours in either direction and restore live time in one click.
+- **Control mission time** — pause, resume, accelerate UTC, or scrub up to 12 hours in either direction. The shared simulation clock drives globe lighting; LIVE returns to real time.
 - **Tune the view** — toggle the geographic grid or refocus the globe.
 - **Keep the planet in focus** — inactive modules and developer diagnostics stay out of the production interface.
 - **Respect device resources** — static scenes render on demand, grid geometry is created only when needed, and hover picking is throttled.
@@ -67,8 +68,13 @@ For a production check:
 
 ```bash
 npm run build
+npm run lint -- src
 npm run preview
 ```
+
+See [ROADMAP.md](ROADMAP.md) for verified features and the next development milestones.
+
+Technical notes: [Architecture](ARCHITECTURE.md) · [Engineering](ENGINEERING.md) · [Current status](PROJECT_STATUS.md)
 
 ## Deploy
 

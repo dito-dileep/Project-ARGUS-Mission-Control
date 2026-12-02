@@ -22,6 +22,9 @@ export class SimulationLoop {
   private lastUpdateDurationMs = 0;
   private lastFixedUpdateDurationMs = 0;
   private lastSchedulerLoadMs = 0;
+  private interval: ReturnType<typeof globalThis.setInterval> | undefined;
+  private lastFrameAt = 0;
+  private frameInProgress = false;
 
   public constructor(options: SimulationLoopOptions) {
     this.clock = options.clock;
@@ -46,6 +49,37 @@ export class SimulationLoop {
       intervalMs: task.intervalMs,
       enabled: task.enabled,
     });
+  }
+
+  public start(): void {
+    if (this.interval !== undefined) return;
+    this.lastFrameAt = performance.now();
+    this.interval = globalThis.setInterval(() => {
+      if (this.frameInProgress) {
+        this.logger.warning('Simulation frame skipped because the previous frame is still running.');
+        return;
+      }
+
+      const now = performance.now();
+      const deltaTime = now - this.lastFrameAt;
+      this.lastFrameAt = now;
+      this.frameInProgress = true;
+      void this.runFrame(deltaTime)
+        .catch((error: unknown) => {
+          this.logger.error('Simulation frame failed.', {
+            error: error instanceof Error ? error.message : String(error),
+          });
+        })
+        .finally(() => {
+          this.frameInProgress = false;
+        });
+    }, 1000);
+  }
+
+  public stop(): void {
+    if (this.interval === undefined) return;
+    globalThis.clearInterval(this.interval);
+    this.interval = undefined;
   }
 
   public async runFrame(deltaTime: number): Promise<SimulationMetrics> {
