@@ -74,8 +74,9 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 
 - [~] Build, lint, production-preview browser checks, and handoff documents
   are maintained.
-- [~] Vitest covers solar-position references and mission-clock transitions;
-  add provider parsing and critical lifecycle regression tests.
+- [~] Vitest covers solar-position references, mission-clock transitions, and
+  simulation-loop lifecycle; add provider parsing and further critical
+  lifecycle regression tests.
 - [ ] Keep screenshots, dependency attribution, and every feature status
   synchronized with verified behavior.
 

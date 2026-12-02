@@ -28,8 +28,7 @@ Updated: 2026-12-02
 - No live TLE/SGP4, satellite search/ground tracks, weather, aircraft, or AIS.
 - The solar calculation is a simplified visual model, not an ephemeris for
   scientific or navigational use.
-- Simulation-loop lifecycle tests and a measured FPS baseline are not yet
-  available.
+- Provider parsing tests and a measured FPS baseline are not yet available.
 - The standalone WebGL2 engine is not the active application renderer.
 
 ## Deployment
@@ -45,7 +44,8 @@ Updated: 2026-12-02
 
 - `npm run build` — passed.
 - `npm run lint -- src` — passed.
-- `npm test` — solar and mission-clock tests passed (7 tests).
+- `npm test` — solar, mission-clock, and simulation-loop tests passed
+  (9 tests).
 - `npm ci` with npm 10.9.2 — passed in an isolated clean directory using the
   committed lockfile; the running local dev server held a native file open in
   the workspace, preventing an in-place clean install.

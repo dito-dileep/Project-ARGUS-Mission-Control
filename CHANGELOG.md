@@ -6,6 +6,8 @@
   equinox/solstice reference tests with a Vitest test command.
 - Added mission-clock tests for pause/resume, accelerated stepping, scrubbing,
   reset, and invalid inputs; preserved zero as a valid start timestamp.
+- Added simulation-loop tests for idempotent interval lifecycle, priority
+  ordering, clock stepping, and tick publication.
 - Added one shared UTC mission clock with pause/resume, time scrubbing,
   accelerated playback, and reset-to-live controls.
 - Connected clock lifecycle to the simulation loop; it now advances only

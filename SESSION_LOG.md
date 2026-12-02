@@ -46,3 +46,14 @@
 - **Deployment:** Commit `4e76264` is live on Cloudflare. The deployed bundle
   contains the zero-timestamp guard; the mission-time controls load without
   console errors or failed requests.
+
+## 2026-12-02 — Simulation-loop regression tests
+
+- **Objective:** Cover the existing timer lifecycle and frame contract before
+  adding external data systems.
+- **Changes:** Added tests for idempotent start/stop, priority-ordered system
+  updates, shared-clock stepping, and `simulation:tick` publication.
+- **Validation:** All 9 Vitest tests pass; production build and source lint
+  pass. No runtime application code changed in this batch.
+- **Deployment:** This is test and documentation coverage only; application
+  runtime remains the verified `4e76264` Cloudflare build.

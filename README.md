@@ -32,7 +32,7 @@
 ## Experience
 
 - **Explore Earth** — pan, zoom, and fly between orbital demonstration targets.
-- **Control mission time** — pause, resume, accelerate UTC, or scrub up to 12 hours in either direction. The shared simulation clock drives globe lighting; LIVE returns to real time.
+- **Control mission time** — pause, resume, accelerate UTC, or scrub up to 12 hours in either direction. The shared simulation clock drives globe lighting; LIVE returns to real time. Automated tests cover clock transitions and reset behavior.
 - **Tune the view** — toggle the geographic grid or refocus the globe.
 - **Keep the planet in focus** — inactive modules and developer diagnostics stay out of the production interface.
 - **Respect device resources** — static scenes render on demand, grid geometry is created only when needed, and hover picking is throttled.
