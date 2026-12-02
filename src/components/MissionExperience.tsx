@@ -28,23 +28,37 @@ function formatTime(date: Date): string {
   }).format(date);
 }
 
-/** A lightweight operational layer: seed beacons, camera focus, and live-looking mission telemetry. */
+function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(date).toUpperCase();
+}
+
+/** A lightweight operational layer: demo beacons, camera focus, and daylight controls. */
 export function MissionExperience(): React.JSX.Element {
   const core = useCore();
   const [selected, setSelected] = useState(MISSIONS[0].id);
   const [gridEnabled, setGridEnabled] = useState(false);
   const [now, setNow] = useState(() => new Date());
-  const [signal, setSignal] = useState(98.7);
+  const [timeOffset, setTimeOffset] = useState(0);
   const [expanded, setExpanded] = useState(true);
   const activeMission = useMemo(() => MISSIONS.find((mission) => mission.id === selected) ?? MISSIONS[0], [selected]);
+  const displayTime = new Date(now.getTime() + timeOffset * 3_600_000);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNow(new Date());
-      setSignal((value) => Math.min(99.9, Math.max(96.2, value + (Math.random() - 0.48) * 0.35)));
-    }, 1000);
+    const timer = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (timeOffset !== 0) return undefined;
+    const timer = window.setInterval(() => {
+      core.getServices().get<RendererService>(RENDERER_SERVICE_ID)
+        ?.getService()
+        ?.setLighting({ utcSeconds: Date.now() / 1000 });
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [core, timeOffset]);
 
   useEffect(() => {
     const renderer = core.getServices().get<RendererService>(RENDERER_SERVICE_ID);
@@ -85,10 +99,16 @@ export function MissionExperience(): React.JSX.Element {
     core.getServices().get<GlobeService>(GLOBE_SERVICE_ID)?.getEngine()?.flyHome(1250).catch(() => undefined);
   };
 
+  const setDaylightOffset = (offset: number): void => {
+    setTimeOffset(offset);
+    core.getServices().get<RendererService>(RENDERER_SERVICE_ID)
+      ?.getService()
+      ?.setLighting({ utcSeconds: (Date.now() + offset * 3_600_000) / 1000 });
+  };
+
   return (
     <section className={styles.experience} aria-label="Orbital mission experience">
       <div className={styles.starfield} aria-hidden="true" />
-      <div className={styles.reticle} aria-hidden="true"><span /><span /><span /><span /></div>
 
       <div className={styles.hero}>
         <p className={styles.kicker}><span className={styles.liveDot} /> ARGUS ORBITAL NETWORK</p>
@@ -104,33 +124,55 @@ export function MissionExperience(): React.JSX.Element {
 
       <aside className={styles.missionCard} data-open={expanded}>
         <button type="button" className={styles.cardHeader} onClick={() => setExpanded((open) => !open)} aria-expanded={expanded}>
-          <span><i /> LIVE CONSTELLATION</span><b>{expanded ? '−' : '+'}</b>
+          <span><i /> DEMO CONSTELLATION</span><b>{expanded ? '−' : '+'}</b>
         </button>
         {expanded && <div className={styles.missionList}>
           {MISSIONS.map((mission, index) => (
-            <button key={mission.id} type="button" className={styles.mission} data-selected={mission.id === selected} onClick={() => focusMission(mission)}>
+            <button key={mission.id} type="button" className={styles.mission} data-selected={mission.id === selected} aria-pressed={mission.id === selected} onClick={() => focusMission(mission)}>
               <span className={styles.missionIndex}>0{index + 1}</span>
               <span className={styles.missionName}><strong>{mission.name}</strong><small>{mission.code} · {mission.altitude}</small></span>
               <span className={styles.signal} data-color={mission.color}><i /><i /><i /></span>
             </button>
           ))}
         </div>}
-        {expanded && <div className={styles.cardFoot}><span>3 / 3 ACTIVE</span><span>GLOBAL COVERAGE</span></div>}
+        {expanded && <>
+          <div className={styles.cardFoot}>
+            <span>03 DEMO TRACKS</span>
+            <span>{activeMission.status} · {activeMission.velocity}</span>
+          </div>
+          <div className={styles.timeControl}>
+            <div className={styles.timeHeader}>
+              <span>DAYLIGHT / UTC</span>
+              <time dateTime={displayTime.toISOString()}>{formatTime(displayTime)}Z</time>
+            </div>
+            <input
+              className={styles.timeSlider}
+              type="range"
+              min="-12"
+              max="12"
+              step="0.25"
+              value={timeOffset}
+              aria-label="Shift daylight time from live UTC"
+              aria-valuetext={`${timeOffset === 0 ? 'Live' : `${timeOffset > 0 ? '+' : ''}${timeOffset} hours`} · ${formatDate(displayTime)} ${formatTime(displayTime)} UTC`}
+              onChange={(event) => setDaylightOffset(Number(event.currentTarget.value))}
+            />
+            <div className={styles.timeScale}>
+              <span>−12H</span><span>NOW</span><span>+12H</span>
+              <button type="button" onClick={() => setDaylightOffset(0)} disabled={timeOffset === 0}>LIVE</button>
+            </div>
+          </div>
+        </>}
       </aside>
 
       <div className={styles.telemetry}>
-        <div className={styles.readout}><span>UTC</span><strong>{formatTime(now)}</strong><small>DEC 02 · 2026</small></div>
-        <div className={styles.readout}><span>UPLINK</span><strong>{signal.toFixed(1)}%</strong><small>STABLE SIGNAL</small></div>
-        <div className={styles.readout}><span>ACTIVE OBJECTS</span><strong>03</strong><small>SIMULATION LAYER</small></div>
+        <div className={styles.readout}><span>UTC</span><strong>{formatTime(displayTime)}</strong><small>{formatDate(displayTime)}</small></div>
+        <div className={styles.readout}><span>DEMO SIGNAL</span><strong>NOMINAL</strong><small>SIMULATED FEED</small></div>
+        <div className={styles.readout}><span>DEMO TARGETS</span><strong>03</strong><small>STATIC ORBITAL SAMPLE</small></div>
       </div>
 
       <div className={styles.controlCluster}>
         <button type="button" className={styles.control} data-active={gridEnabled} onClick={toggleGrid} aria-pressed={gridEnabled}><span className={styles.gridIcon} /> Grid</button>
         <button type="button" className={styles.control} onClick={() => core.getServices().get<GlobeService>(GLOBE_SERVICE_ID)?.getEngine()?.focusEarth(1000).catch(() => undefined)}>Focus Earth</button>
-      </div>
-
-      <div className={styles.activeData}>
-        <span>NOW TRACKING</span><strong>{activeMission.name}</strong><div><b>{activeMission.status}</b><p>{activeMission.velocity} · {activeMission.altitude}</p></div>
       </div>
     </section>
   );

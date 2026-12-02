@@ -169,14 +169,6 @@
   animation: labelIn var(--motion-duration-moderate) var(--motion-easing-enter);
 }
 
-.soonDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--color-text-tertiary);
-  flex-shrink: 0;
-}
-
 .activeGlow {
   position: absolute;
   left: 0;

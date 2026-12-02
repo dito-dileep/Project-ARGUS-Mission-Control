@@ -76,6 +76,7 @@ export class CesiumAdapter implements RendererInterface {
   private readonly layerEnabled = new Map<GlobeLayerId, boolean>();
   private gridPolylines: PolylineCollection | null = null;
   private inputHandler: ScreenSpaceEventHandler | null = null;
+  private lastHoverPickAt = 0;
   private selectionCallbacks: SelectionCallbacks = {};
   private readonly pickListeners = new Set<(result: PickResult | null) => void>();
   private readonly hoverListeners = new Set<(result: PickResult | null) => void>();
@@ -117,6 +118,8 @@ export class CesiumAdapter implements RendererInterface {
       baseLayer: false,
       creditContainer: document.createElement('div'),
       terrainProvider: new EllipsoidTerrainProvider(),
+      requestRenderMode: true,
+      maximumRenderTimeChange: 60,
     });
 
     // Earth content is theme-independent — fixed deep-space backdrop.
@@ -127,7 +130,6 @@ export class CesiumAdapter implements RendererInterface {
     this.setImagerySource(SENTINEL2_IMAGERY.id);
     this.installFpsTracker();
     this.installInputHandler();
-    this.buildGrid();
 
     const view = initialViewConfig?.camera ?? DEFAULT_HOME;
     const worldTime = initialViewConfig?.worldTime ?? view.currentTime;
@@ -184,6 +186,7 @@ export class CesiumAdapter implements RendererInterface {
     });
 
     this.managedObjects.set(object.id, entity);
+    this.viewer.scene.requestRender();
   }
 
   removeObject(objectId: string): void {
@@ -192,6 +195,7 @@ export class CesiumAdapter implements RendererInterface {
     if (!entity) return;
     this.viewer.entities.remove(entity);
     this.managedObjects.delete(objectId);
+    this.viewer.scene.requestRender();
   }
 
   setImagerySource(sourceName: string, config?: Readonly<Record<string, unknown>>): void {
@@ -222,6 +226,7 @@ export class CesiumAdapter implements RendererInterface {
 
     this.imageryLayer = this.viewer.imageryLayers.addImageryProvider(provider);
     this.imageryLayer.show = this.isLayerEnabled('imagery');
+    this.viewer.scene.requestRender();
   }
 
   getPerformanceMetrics(): Promise<RendererPerformanceMetrics> {
@@ -256,6 +261,7 @@ export class CesiumAdapter implements RendererInterface {
   setLayerEnabled(layerId: GlobeLayerId, enabled: boolean): void {
     this.layerEnabled.set(layerId, enabled);
     this.applyLayerState(layerId);
+    this.viewer?.scene.requestRender();
   }
 
   isLayerEnabled(layerId: GlobeLayerId): boolean {
@@ -288,6 +294,7 @@ export class CesiumAdapter implements RendererInterface {
     if (config.ambientIntensity !== undefined) {
       scene.globe.atmosphereLightIntensity = config.ambientIntensity;
     }
+    scene.requestRender();
   }
 
   setGridEnabled(enabled: boolean): void {
@@ -326,6 +333,7 @@ export class CesiumAdapter implements RendererInterface {
         entity.point.pixelSize = new ConstantProperty(14);
       }
     }
+    this.viewer.scene.requestRender();
   }
 
   async reload(): Promise<void> {
@@ -379,6 +387,7 @@ export class CesiumAdapter implements RendererInterface {
         }
         break;
       case 'grid':
+        if (enabled && !this.gridPolylines) this.buildGrid();
         if (this.gridPolylines) this.gridPolylines.show = enabled;
         break;
       case 'labels':
@@ -448,6 +457,9 @@ export class CesiumAdapter implements RendererInterface {
     }, ScreenSpaceEventType.LEFT_CLICK);
 
     this.inputHandler.setInputAction((movement: { endPosition: { x: number; y: number } }) => {
+      const now = performance.now();
+      if (now - this.lastHoverPickAt < 50) return;
+      this.lastHoverPickAt = now;
       const result = this.pickAt(movement.endPosition.x, movement.endPosition.y);
       for (const listener of Array.from(this.hoverListeners)) listener(result);
       this.selectionCallbacks.onHover?.(result);

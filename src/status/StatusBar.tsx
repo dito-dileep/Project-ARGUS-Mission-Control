@@ -29,20 +29,12 @@ export function StatusBar(): React.JSX.Element {
   const [snapshot, setSnapshot] = useState<StatusSnapshot>(() =>
     service ? service.snapshot() : EMPTY_SNAPSHOT,
   );
-  const [clock, setClock] = useState(() => formatClock(new Date()));
 
   useEffect(() => {
     if (!service) return undefined;
     setSnapshot(service.snapshot());
     return service.subscribe(setSnapshot);
   }, [service]);
-
-  useEffect(() => {
-    const timer = globalThis.setInterval(() => {
-      setClock(formatClock(new Date()));
-    }, 1000);
-    return () => globalThis.clearInterval(timer);
-  }, []);
 
   const groups = useMemo(() => buildGroups(snapshot.channels), [snapshot.channels]);
 
@@ -64,7 +56,6 @@ export function StatusBar(): React.JSX.Element {
           </span>
         ))}
       </div>
-      <time className={styles.clock} dateTime={clock}>{clock}</time>
     </footer>
   );
 }
@@ -104,22 +95,17 @@ function buildGroups(channels: ReadonlyArray<StatusChannel>): StatusGroup[] {
       level: mission?.level ?? 'info',
       pulse: mission?.level !== 'ok',
     },
-    {
-      id: 'simulation',
-      label: 'Simulation',
-      value: simulation?.value ?? 'Idle',
-      level: simulation?.level ?? 'idle',
-      pulse: simulation?.value?.toLowerCase() === 'active',
-    },
   ];
 
+  if (simulation && simulation.value.toLowerCase() !== 'idle') {
+    groups.push({
+      id: 'simulation',
+      label: 'Simulation',
+      value: simulation.value,
+      level: simulation.level,
+      pulse: simulation.value.toLowerCase() === 'active',
+    });
+  }
+
   return groups;
-}
-
-function formatClock(date: Date): string {
-  return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-}
-
-function pad(n: number): string {
-  return n.toString().padStart(2, '0');
 }

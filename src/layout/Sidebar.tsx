@@ -30,40 +30,38 @@ function ModuleButtons({
 }): React.JSX.Element {
   return (
     <nav className={styles.nav}>
-      {MODULE_GROUPS.map((group) => (
-        <div key={group.id} className={styles.group}>
-          {expanded && <span className={styles.groupLabel}>{group.label}</span>}
-          <ul className={styles.list}>
-            {group.modules.map((moduleId) => {
-              const module = moduleMap.get(moduleId);
-              if (!module) return null;
-              const enabled = FEATURE_FLAGS[module.id];
-              return (
+      {MODULE_GROUPS.map((group) => {
+        const modules = group.modules
+          .flatMap((moduleId) => {
+            const module = moduleMap.get(moduleId);
+            return module && FEATURE_FLAGS[module.id] ? [module] : [];
+          });
+        if (modules.length === 0) return null;
+
+        return (
+          <div key={group.id} className={styles.group}>
+            {expanded && <span className={styles.groupLabel}>{group.label}</span>}
+            <ul className={styles.list}>
+              {modules.map((module) => (
                 <li key={module.id}>
                   <button
                     type="button"
                     className={styles.item}
                     data-active={module.id === active}
-                    disabled={!enabled}
                     title={module.description}
                     aria-label={module.label}
                     tabIndex={focusable ? 0 : -1}
                   >
                     <span className={styles.icon} aria-hidden="true">{module.icon}</span>
-                    {expanded && (
-                      <>
-                        <span className={styles.label}>{module.label}</span>
-                        {!enabled && <span className={styles.soonDot} aria-label="Coming soon" />}
-                      </>
-                    )}
+                    {expanded && <span className={styles.label}>{module.label}</span>}
                     {module.id === active && <span className={styles.activeGlow} aria-hidden="true" />}
                   </button>
                 </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+              ))}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }

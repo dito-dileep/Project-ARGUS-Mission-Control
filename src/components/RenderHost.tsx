@@ -19,10 +19,7 @@ import {
   MISSION_BOOT_SERVICE_ID,
   type MissionBootService,
 } from '@core/mission/mission-plugin';
-import {
-  OBJECT_SERVICE_ID,
-  type ObjectRegistry,
-} from '@core/objects/objects-plugin';
+import { FEATURE_FLAGS } from '@config/features';
 import styles from './RenderHost.module.css';
 
 export interface RenderHostProps {
@@ -107,11 +104,6 @@ export function RenderHost({
         missionBoot?.onDiagnosticsReady();
         missionBoot?.onMissionReady();
 
-        const objectCount =
-          core.getServices().get<ObjectRegistry>(OBJECT_SERVICE_ID)?.count() ?? 0;
-        if (objectCount === 0) {
-          core.getEventBus().publish(asEventName('viewport:empty'), undefined);
-        }
       } catch (error: unknown) {
         core.getLogger().error('RenderHost: boot sequence failed.', {
           error: error instanceof Error ? error.message : String(error),
@@ -132,9 +124,11 @@ export function RenderHost({
     });
     resizeObserver.observe(element);
 
-    const metricsTimer = globalThis.setInterval(() => {
-      void rendererService.getService()?.reportPerformanceMetrics();
-    }, 500);
+    const metricsTimer = (import.meta.env.DEV || FEATURE_FLAGS.diagnostics)
+      ? globalThis.setInterval(() => {
+          void rendererService.getService()?.reportPerformanceMetrics();
+        }, 1000)
+      : undefined;
 
     const statusUnsub = core.getEventBus().subscribe(
       asEventName('globe:status-changed'),
@@ -146,7 +140,7 @@ export function RenderHost({
     return () => {
       disposed = true;
       core.getEventBus().unsubscribe(statusUnsub);
-      globalThis.clearInterval(metricsTimer);
+      if (metricsTimer !== undefined) globalThis.clearInterval(metricsTimer);
       resizeObserver.disconnect();
       core.getServices().get<GlobeService>(GLOBE_SERVICE_ID)?.release();
       rendererService.detach();
@@ -179,11 +173,6 @@ export function RenderHost({
         role="img"
         aria-label="3D globe viewport"
       />
-      {phase === 'ready' && (
-        <div className={styles.emptyState} aria-hidden="true">
-          <span className={styles.emptyStateLabel}>No tracked objects</span>
-        </div>
-      )}
     </div>
   );
 }

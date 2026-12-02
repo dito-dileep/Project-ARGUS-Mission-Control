@@ -46,5 +46,5 @@ export const FEATURE_FLAGS: FeatureFlags = {
   drone: false,
   iot: false,
   ai: false,
-  diagnostics: true,
+  diagnostics: false,
 };
