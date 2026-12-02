@@ -41,10 +41,10 @@ Updated: 2026-12-02
 
 - Production URL: https://argus.ditodileep.workers.dev/
 - Hosting: Cloudflare Workers Static Assets using `dist/`.
-- Application commit `4e76264` is on `main` and verified live: mission-time
-  controls render, the served bundle includes the corrected solar formula and
-  zero-timestamp clock guard, and a fresh browser reload reported no console
-  or failed-request errors.
+- Application commit `99b89eb` is on `main` and verified live: mission-time
+  controls render, the status dot has no repeating animation, and the warmed
+  production page measured about 60 FPS in the integrated browser. The
+  browser check reported no console errors or failed requests.
 
 ## Validation
 
