@@ -6,15 +6,16 @@ Updated: 2026-12-02
 
 - Package version: `0.0.0`
 - Product state: functional but incomplete development build.
-- Current branch: `feature/odyssey-mission-time`
-- Branch base / last known pushed commit: `26c017a` — `Polish mission interface and rendering performance`
-- Current milestone: M5 mission time; shared playback controls are implemented.
+- Current branch: `main`
+- Current milestones: M3 solar-position validation and M5 shared mission time.
 
 ## Working and verified
 
 - React/TypeScript shell, Cesium globe, and Cloudflare static-assets build.
 - Mission demonstration targets, camera focus, grid toggle, and LIVE reset.
 - Shared UTC clock with pause/resume, scrub, and 1×/60×/3600× playback.
+- Corrected solar right ascension; focused equinox and solstice direction tests
+  pass. The model is approximate and intended for visual lighting only.
 - Production build and source lint pass; production-preview browser checks
   exercised clock progression, pause, scrub, accelerated playback, LIVE reset,
   mobile spacing, and page errors.
@@ -23,22 +24,27 @@ Updated: 2026-12-02
 
 - Mission targets and status are demonstrations, not live orbital data.
 - No live TLE/SGP4, satellite search/ground tracks, weather, aircraft, or AIS.
-- Solar response is driven through Cesium's JulianDate but has not been
-  independently validated against astronomical reference cases.
-- No unit-test runner is configured; no measured FPS baseline is recorded.
+- The solar calculation is a simplified visual model, not an ephemeris for
+  scientific or navigational use.
+- Clock lifecycle tests and a measured FPS baseline are not yet available.
 - The standalone WebGL2 engine is not the active application renderer.
 
 ## Deployment
 
 - Production URL: https://argus.ditodileep.workers.dev/
 - Hosting: Cloudflare Workers Static Assets using `dist/`.
-- The prior pushed `main` commit is `26c017a`; this feature branch has not been
-  pushed or deployed. Cloudflare deployment status was not checked.
+- The latest verified source is on `main`, but the live page last checked still
+  showed the previous interface. Cloudflare deployment of the latest `main`
+  build remains unconfirmed.
 
 ## Validation
 
 - `npm run build` — passed.
 - `npm run lint -- src` — passed.
+- `npm test` — solar reference tests passed.
+- `npm ci` with npm 10.9.2 — passed in an isolated clean directory using the
+  committed lockfile; the running local dev server held a native file open in
+  the workspace, preventing an in-place clean install.
 - `git diff --check` — passed after source and documentation updates.
 - Browser preview — clock and responsive controls passed; no page errors.
 

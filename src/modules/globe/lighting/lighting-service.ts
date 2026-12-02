@@ -60,8 +60,8 @@ const SECONDS_PER_DAY = 86_400;
  *   8. Hour angle.
  *   9. ECEF direction via sub-solar point.
  *
- * Accurate to ~0.01° — more than enough for visual lighting and
- * terminator placement.
+ * This simplified model is intended for visual lighting, not precise
+ * astronomical or navigational calculations.
  */
 export function sunDirectionAt(utcSeconds: number): Vec3 {
   const jd = utcSeconds / SECONDS_PER_DAY + 2440587.5; // unix → Julian.
@@ -77,7 +77,7 @@ export function sunDirectionAt(utcSeconds: number): Vec3 {
   const delta = Math.asin(sinDelta);
   const cosDelta = Math.cos(delta);
   // Right ascension.
-  const ra = Math.atan2(cosLambda * Math.sin(epsilon), cosLambda * Math.cos(epsilon));
+  const ra = Math.atan2(Math.cos(epsilon) * sinLambda, cosLambda);
   // Greenwich mean sidereal time (hours).
   const gmst = (18.697374558 + 24.06570982441908 * n) % 24;
   const gmstRad = gmst * 15 * (Math.PI / 180);

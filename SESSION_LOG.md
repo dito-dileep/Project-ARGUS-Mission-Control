@@ -12,8 +12,23 @@
 - **Validation:** `npm run build` passed; `npm run lint -- src` passed. Browser
   preview verified live advancement, pause, scrub, 60× playback, LIVE reset,
   390×844 layout, and no page errors.
-- **Deployment:** No commit or push made. Work remains on
-  `feature/odyssey-mission-time`; production Cloudflare deployment was not
-  checked.
-- **Next:** Revalidate final mobile spacing and add reference-based solar
-  validation, then implement real attributed satellite data and SGP4.
+- **Deployment:** Mission-time commit `9beea27` was pushed to `main`. The live
+  Cloudflare page still showed the previous interface at the last check.
+- **Next:** Continue validating the published UI, establish a performance
+  baseline, and resolve real-data provider connectivity before satellite
+  integration.
+
+## 2026-12-02 — Solar-position validation
+
+- **Objective:** Correct the simplified solar ECEF direction after inspection
+  found the right-ascension formula was using the wrong sine/cosine terms.
+- **Changes:** Corrected the right-ascension calculation, added equinox and
+  solstice reference tests, introduced Vitest, and documented the model's
+  visualization-only accuracy scope.
+- **Validation:** The equinox test failed against the old calculation and
+  passed after the correction. Solar tests, production build, and source lint
+  passed. npm 10.9.2 `ci` passed in an isolated clean directory from the
+  regenerated lockfile.
+- **Deployment:** The verified solar fix is on the authorized `main` branch.
+  Cloudflare's latest deployment remains unconfirmed; the last live check
+  served the prior interface.

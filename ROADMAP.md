@@ -20,8 +20,9 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 ## M3 — Living Earth
 
 - [~] Cesium illumination follows the shared mission UTC through JulianDate.
-- [ ] Independently validate solar-position accuracy and add deliberate
-  day/night controls.
+- [x] Validate the solar ECEF direction against equinox and solstice reference
+  cases with focused automated tests. The simplified model remains intended
+  for visualization, not scientific or navigational use.
 - [ ] Evaluate licensed cloud imagery, atmosphere improvements, star catalog,
   Moon context, and optional idle-camera behavior.
 
@@ -39,7 +40,7 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
   production build preview.
 - [ ] Connect future propagation, ground tracks, and environmental layers to
   the same clock.
-- [ ] Add focused automated clock tests when a test runner is introduced.
+- [ ] Add focused automated tests for clock transitions and lifecycle.
 
 ## M6–M11 — Intelligence and integrations
 
@@ -70,14 +71,15 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 
 - [~] Build, lint, production-preview browser checks, and handoff documents
   are maintained.
-- [ ] Add focused automated tests for pure calculations, clock transitions,
-  provider parsing, and critical lifecycle regressions.
+- [~] Vitest and focused solar-position reference tests are configured; add
+  tests for clock transitions, provider parsing, and critical lifecycle
+  regressions.
 - [ ] Keep screenshots, dependency attribution, and every feature status
   synchronized with verified behavior.
 
 ## Current priority
 
-The shared mission clock is implemented on `feature/odyssey-mission-time`.
-Next, profile performance on representative hardware, validate the actual
-Cesium solar response, then implement a small, genuinely sourced satellite
+The shared mission clock and validated approximate solar direction are on
+`main`. Next, measure performance on representative hardware and resolve
+provider connectivity before implementing a small, genuinely sourced satellite
 catalog slice with tested propagation rather than adding simulated feeds.

@@ -49,7 +49,7 @@ flowchart LR
   UI[React mission interface] --> Core[ARGUS plugin core]
   Core --> Globe[Globe services]
   Globe --> Cesium[CesiumJS renderer]
-  UI --> Time[Daylight controls]
+  UI --> Time[Mission time controls]
   Time --> Globe
 ```
 
@@ -69,6 +69,7 @@ For a production check:
 ```bash
 npm run build
 npm run lint -- src
+npm test
 npm run preview
 ```
 

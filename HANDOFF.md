@@ -12,20 +12,25 @@ before making changes.
 
 ## Current work
 
-- Branch: `feature/odyssey-mission-time` (based on pushed `main` at `26c017a`).
-- Working-tree changes are not committed or pushed.
+- Branch: `main`.
 - M5 adds a shared `SimulationClock` UI and a one-second `SimulationLoop` while
   playback is active. The clock drives the Cesium JulianDate through the globe
   event bridge. Pause, scrub, 1×/60×/3600×, and LIVE reset were exercised in a
   production preview.
-- README, architecture/engineering references, and the Odyssey tracking
-  documents were updated for the current implementation.
+- M3 fixes the solar right-ascension calculation and adds focused equinox and
+  solstice reference tests. The model is approximate and only intended for
+  visual lighting.
+- `npm test`, `npm run build`, `npm run lint -- src`, and a clean npm 10.9.2
+  install from the lockfile pass. The root clean-install attempt was blocked
+  because the user's Vite dev server on port 4173 had a native file open.
+- README and Odyssey status/handoff documents describe the current behavior.
 
 ## Commands
 
 ```powershell
 npm run build
 npm run lint -- src
+npm test
 npm run preview -- --host 127.0.0.1 --port 4177 --strictPort
 ```
 
@@ -45,21 +50,20 @@ development servers.
   timer or mutate Cesium time directly from the HUD.
 - Targets and telemetry shown by the HUD are static demonstrations. Do not
   describe them as live satellites.
-- Do not push without explicit authorization. Do not add Copilot as a commit
-  co-author or contributor.
+- The user authorized publishing verified changes to `main` for Cloudflare
+  review. Push only after tests pass, then confirm Cloudflare serves the new
+  build. Do not add Copilot as a commit co-author or contributor.
 
 ## Next actions
 
-1. Re-run build/lint and repeat browser checks after any source changes.
-2. Verify the compact mobile card/control spacing at 390×844 and a short
-   viewport; verify the Cesium viewer remains mounted while clock state changes.
-3. Add focused clock tests if a test framework is introduced.
-4. Measure renderer/UI performance on representative hardware; do not claim a
+1. Verify Cloudflare completes the latest `main` deployment; the last live
+   check showed the previous UI.
+2. Verify the compact mobile card/control spacing and that Cesium stays mounted
+   while mission time changes.
+3. Measure renderer/UI performance on representative hardware; do not claim a
    numeric improvement without a baseline.
-5. Validate solar positioning against reference cases, then begin a real,
-   attributed TLE/SGP4 implementation.
-6. Update status, roadmap, checklist, changelog, and this handoff after each
-   meaningful implementation batch.
+4. Resolve provider connectivity and CORS constraints before adding an
+   attributed TLE/OMM and SGP4 integration; do not label demo targets as live.
 
-No live-data providers, measured FPS baseline, Cloudflare build result, or
-production deployment for this branch have been verified.
+No live-data providers or measured FPS baseline are available. The Cloudflare
+deployment after the latest `main` push remains unverified.

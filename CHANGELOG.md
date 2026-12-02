@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Corrected solar right ascension in the ECEF lighting calculation and added
+  equinox/solstice reference tests with a Vitest test command.
 - Added one shared UTC mission clock with pause/resume, time scrubbing,
   accelerated playback, and reset-to-live controls.
 - Connected clock lifecycle to the simulation loop; it now advances only
