@@ -7,7 +7,8 @@ Updated: 2026-12-02
 - Package version: `0.0.0`
 - Product state: functional but incomplete development build.
 - Current branch: `main`
-- Current milestones: M3 solar-position validation and M5 shared mission time.
+- Current milestones: M3 solar-position validation, M5 shared mission time,
+  and M17 mobile usability.
 
 ## Working and verified
 
@@ -25,7 +26,14 @@ Updated: 2026-12-02
   hardware baseline.
 - Production build and source lint pass; production-preview browser checks
   exercised clock progression, pause, scrub, accelerated playback, LIVE reset,
-  mobile spacing, and page errors.
+  and mobile spacing.
+- Responsive mobile layout was browser-verified at 320×568, 320×720, 360×640,
+  360×800, 390×844, and 430×932. No horizontal overflow; measured touch
+  targets were at least 44px. Touch scrubbing changed the offset to +8.25h and
+  LIVE reset it to 0; the sidebar toggle also worked by touch.
+- Production browser check reported no console errors or failed requests.
+  These are browser-emulation results; physical iOS/Android testing is still
+  outstanding.
 
 ## Incomplete / limitations
 
@@ -35,16 +43,19 @@ Updated: 2026-12-02
   scientific or navigational use.
 - Provider parsing tests and representative desktop/mobile FPS baselines are
   not yet available.
+- Physical-device mobile testing has not been performed.
 - The standalone WebGL2 engine is not the active application renderer.
 
 ## Deployment
 
 - Production URL: https://argus.ditodileep.workers.dev/
 - Hosting: Cloudflare Workers Static Assets using `dist/`.
-- Application commit `99b89eb` is on `main` and verified live: mission-time
-  controls render, the status dot has no repeating animation, and the warmed
-  production page measured about 60 FPS in the integrated browser. The
-  browser check reported no console errors or failed requests.
+- Application commit `55caa8e` is on `main` and verified live. The mobile
+  layout has no horizontal overflow across six browser-emulated phone sizes,
+  measured targets are at least 44px, touch scrubbing and LIVE reset work, and
+  the browser check reported no console errors or failed requests. The prior
+  warmed-browser FPS result remains a tool-specific measurement, not a
+  representative hardware baseline.
 
 ## Validation
 
@@ -56,9 +67,8 @@ Updated: 2026-12-02
   committed lockfile; the running local dev server held a native file open in
   the workspace, preventing an in-place clean install.
 - `git diff --check` — passed after source and documentation updates.
-- Browser preview — clock and responsive controls passed; no page errors.
-- Cloudflare production smoke check after `4e76264` — mission-time controls
-  visible; corrected solar formula and zero-time reset guard present in the
-  served bundle; no browser console errors or failed requests.
+- Cloudflare production browser check after `55caa8e` — mobile geometry passed
+  at six sizes; 44px touch targets, slider scrub, LIVE reset, and sidebar tap
+  passed; no console errors or failed requests.
 
 See [ROADMAP.md](./ROADMAP.md) and [HANDOFF.md](./HANDOFF.md) for next steps.

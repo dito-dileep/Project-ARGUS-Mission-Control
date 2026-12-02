@@ -66,6 +66,10 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 
 - [~] Responsive HUD and reduced-motion behavior exist; continue cross-device
   keyboard and accessibility checks as features land.
+- [x] Mobile navigation and mission controls use touch-sized targets and a
+  scrollable compact-screen mission sheet. Browser-emulated layouts passed at
+  six sizes from 320×568 to 430×932, including touch scrubbing and LIVE reset.
+- [ ] Verify the mobile experience on physical iOS and Android devices.
 - [ ] Review external inputs, storage, dependency advisories, and security
   boundaries before adding providers or server-side capabilities.
 - [x] Vite/Cloudflare Workers Static Assets configuration is present.
@@ -86,6 +90,8 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 ## Current priority
 
 The shared mission clock and validated approximate solar direction are on
-`main`. Next, measure performance on representative hardware and resolve
-provider connectivity before implementing a small, genuinely sourced satellite
-catalog slice with tested propagation rather than adding simulated feeds.
+`main`, along with browser-verified compact-screen controls. Next, test on
+physical mobile devices, measure performance on representative hardware, and
+resolve provider connectivity before implementing a small, genuinely sourced
+satellite catalog slice with tested propagation rather than adding simulated
+feeds.

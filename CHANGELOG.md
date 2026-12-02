@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Improved compact-screen navigation and mission controls with touch-sized
+  targets, a scrollable mission sheet, and touch-safe sidebar behavior.
+- Verified production browser layouts at six phone sizes (320×568 through
+  430×932), including touch scrubbing and LIVE reset; physical devices remain
+  untested.
 - Removed the always-running status-dot pulse after a same-browser A/B profile
   tied it to an approximately 4 FPS idle cadence. The normal-motion production
   preview returned to approximately 60 FPS after warm-up; this is a

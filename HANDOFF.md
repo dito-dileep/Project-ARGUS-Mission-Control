@@ -30,10 +30,16 @@ before making changes.
   4 FPS with the pulse and about 60 FPS with it disabled; after the fix, the
   warmed production preview remained at about 60 FPS with normal motion. Treat
   this as a browser-specific result, not a hardware-wide benchmark.
+- M17 mobile usability changes are live on `main`: responsive header, scrollable
+  mission sheet, 44px touch targets, and sidebar expansion reserved for mouse
+  hover. Production browser checks covered six phone sizes, touch slider scrub
+  to +8.25h, LIVE reset to 0, and sidebar tapping, with no overflow, console
+  errors, or failed requests. Physical-device testing remains outstanding.
 - `npm test`, `npm run build`, `npm run lint -- src`, and a clean npm 10.9.2
   install from the lockfile pass. The workspace dependencies were restored
   after a root `npm ci` collided with the user's running Vite server.
-- README and Odyssey status/handoff documents describe the current behavior.
+- README, changelog, roadmap, project status, and handoff describe the current
+  verified behavior.
 
 ## Commands
 
@@ -66,8 +72,8 @@ development servers.
 
 ## Next actions
 
-1. Verify the compact mobile card/control spacing and that Cesium stays mounted
-   while mission time changes.
+1. Verify the mobile experience on physical iOS and Android devices, then
+   continue keyboard/accessibility checks.
 2. Record renderer/UI performance baselines on representative desktop and
    mobile hardware; the integrated-browser measurement is not representative.
 3. Resolve provider connectivity and CORS constraints before adding an
