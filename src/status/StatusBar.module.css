@@ -50,7 +50,6 @@
 
 .pill[data-pulse='true'] .pillDot {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-status-info) 30%, transparent);
-  animation: pillPulse 2s var(--motion-easing-standard) infinite;
 }
 
 .pillLabel {
@@ -65,16 +64,6 @@
   color: var(--color-text-primary);
 }
 
-@keyframes pillPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pill[data-pulse='true'] .pillDot {
-    animation: none;
-  }
-}
 
 @media (max-width: 640px) {
   .bar {

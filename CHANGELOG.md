@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Removed the always-running status-dot pulse after a same-browser A/B profile
+  tied it to an approximately 4 FPS idle cadence. The normal-motion production
+  preview returned to approximately 60 FPS after warm-up; this is a
+  tool-specific check, not a representative hardware benchmark.
 - Corrected solar right ascension in the ECEF lighting calculation and added
   equinox/solstice reference tests with a Vitest test command.
 - Added mission-clock tests for pause/resume, accelerated stepping, scrubbing,

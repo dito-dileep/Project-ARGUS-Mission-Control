@@ -18,6 +18,11 @@ Updated: 2026-12-02
   pass. The model is approximate and intended for visual lighting only.
 - Mission-clock tests cover pause/resume, accelerated stepping, scrub/reset,
   invalid input, and the zero-timestamp start edge case.
+- Removed the only repeating status-dot pulse after a same-browser A/B profile
+  showed an approximately 4 FPS idle cadence with it enabled and approximately
+  60 FPS after disabling it. The fixed, warmed production preview measured
+  approximately 60 FPS in the integrated browser; this is not a representative
+  hardware baseline.
 - Production build and source lint pass; production-preview browser checks
   exercised clock progression, pause, scrub, accelerated playback, LIVE reset,
   mobile spacing, and page errors.
@@ -28,7 +33,8 @@ Updated: 2026-12-02
 - No live TLE/SGP4, satellite search/ground tracks, weather, aircraft, or AIS.
 - The solar calculation is a simplified visual model, not an ephemeris for
   scientific or navigational use.
-- Provider parsing tests and a measured FPS baseline are not yet available.
+- Provider parsing tests and representative desktop/mobile FPS baselines are
+  not yet available.
 - The standalone WebGL2 engine is not the active application renderer.
 
 ## Deployment

@@ -35,7 +35,7 @@
 - **Control mission time** — pause, resume, accelerate UTC, or scrub up to 12 hours in either direction. The shared simulation clock drives globe lighting; LIVE returns to real time. Automated tests cover clock transitions and reset behavior.
 - **Tune the view** — toggle the geographic grid or refocus the globe.
 - **Keep the planet in focus** — inactive modules and developer diagnostics stay out of the production interface.
-- **Respect device resources** — static scenes render on demand, grid geometry is created only when needed, and hover picking is throttled.
+- **Respect device resources** — static scenes render on demand, grid geometry is created only when needed, hover picking is throttled, and status cues avoid perpetual animation.
 - **Use the command palette** — press `Ctrl+K` (`⌘K` on macOS) to open available commands.
 
 > **Demo data:** The three orbital targets and signal status are illustrative. ARGUS does not yet ingest live satellite, aircraft, ship, weather, or telemetry feeds.

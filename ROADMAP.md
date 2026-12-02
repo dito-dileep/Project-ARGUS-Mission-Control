@@ -5,9 +5,12 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 ## M1 — Performance and responsiveness
 
 - [~] Demand-driven Cesium rendering, lazy grid creation, bounded hover picking,
-  and production diagnostics gating are implemented and preview-checked.
-- [ ] Record representative desktop/mobile performance baselines; no FPS
-  improvement is claimed without measurements.
+  production diagnostics gating, and a static active-status glow are
+  implemented and preview-checked. A same-browser A/B profile linked the
+  always-running status-dot pulse to an approximately 4 FPS idle cadence;
+  removing it returned the warmed preview to approximately 60 FPS. This is a
+  tool-specific result, not a representative hardware baseline.
+- [ ] Record representative desktop/mobile performance baselines.
 - [ ] Audit major React render paths and long tasks.
 
 ## M2 — AURORA interface

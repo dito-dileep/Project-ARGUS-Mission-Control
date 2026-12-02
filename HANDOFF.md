@@ -25,6 +25,11 @@ before making changes.
   zero-timestamp reset baseline.
 - Simulation-loop tests verify idempotent interval start/stop, system priority
   order, clock advancement, and tick publication.
+- Removed the status bar's perpetual dot pulse while preserving its static
+  active-state glow. In the integrated browser, A/B profiling showed about
+  4 FPS with the pulse and about 60 FPS with it disabled; after the fix, the
+  warmed production preview remained at about 60 FPS with normal motion. Treat
+  this as a browser-specific result, not a hardware-wide benchmark.
 - `npm test`, `npm run build`, `npm run lint -- src`, and a clean npm 10.9.2
   install from the lockfile pass. The workspace dependencies were restored
   after a root `npm ci` collided with the user's running Vite server.
@@ -56,17 +61,15 @@ development servers.
 - Targets and telemetry shown by the HUD are static demonstrations. Do not
   describe them as live satellites.
 - The user authorized publishing verified changes to `main` for Cloudflare
-  review. Application commit `4e76264` is confirmed live with the updated
-  mission-time interface, corrected solar formula, and clock reset guard.
-  Repeat the live check after each future source push. Do not add Copilot as a
-  commit co-author or contributor.
+  review. Verify the Cloudflare deployment after each source push and keep
+  Copilot out of commit co-author/contributor attribution.
 
 ## Next actions
 
 1. Verify the compact mobile card/control spacing and that Cesium stays mounted
    while mission time changes.
-2. Measure renderer/UI performance on representative hardware; do not claim a
-   numeric improvement without a baseline.
+2. Record renderer/UI performance baselines on representative desktop and
+   mobile hardware; the integrated-browser measurement is not representative.
 3. Resolve provider connectivity and CORS constraints before adding an
    attributed TLE/OMM and SGP4 integration; do not label demo targets as live.
 
