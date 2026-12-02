@@ -33,3 +33,15 @@
 - **Deployment:** Commit `bccb5a2` was pushed to `main`. A fresh Cloudflare
   reload served the corrected solar formula and mission-time UI, with no
   console errors or failed requests.
+
+## 2026-12-02 — Mission-clock regression tests
+
+- **Objective:** Add automated coverage for shared mission-time transitions
+  and protect reset behavior at the zero timestamp boundary.
+- **Changes:** Added focused tests for pause/resume, accelerated stepping,
+  scrubbing, reset, invalid inputs, and zero-time start state. Changed start
+  baseline initialization to distinguish `undefined` from a valid zero.
+- **Validation:** The solar and mission-clock test suites pass together; build,
+  lint, and clean npm 10.9.2 install are also verified for this branch.
+- **Deployment:** The previously verified live baseline is `bccb5a2`; confirm
+  Cloudflare serves this source change after its authorized `main` push.

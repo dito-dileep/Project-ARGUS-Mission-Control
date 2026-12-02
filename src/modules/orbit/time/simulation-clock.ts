@@ -76,7 +76,7 @@ export class SimulationClock implements SimulationClockLike {
   }
 
   public start(): void {
-    if (!this.startedAt) {
+    if (this.startedAt === undefined) {
       this.startedAt = this._currentTime;
     }
     if (!this.paused) return;

@@ -16,6 +16,8 @@ Updated: 2026-12-02
 - Shared UTC clock with pause/resume, scrub, and 1×/60×/3600× playback.
 - Corrected solar right ascension; focused equinox and solstice direction tests
   pass. The model is approximate and intended for visual lighting only.
+- Mission-clock tests cover pause/resume, accelerated stepping, scrub/reset,
+  invalid input, and the zero-timestamp start edge case.
 - Production build and source lint pass; production-preview browser checks
   exercised clock progression, pause, scrub, accelerated playback, LIVE reset,
   mobile spacing, and page errors.
@@ -26,7 +28,8 @@ Updated: 2026-12-02
 - No live TLE/SGP4, satellite search/ground tracks, weather, aircraft, or AIS.
 - The solar calculation is a simplified visual model, not an ephemeris for
   scientific or navigational use.
-- Clock lifecycle tests and a measured FPS baseline are not yet available.
+- Simulation-loop lifecycle tests and a measured FPS baseline are not yet
+  available.
 - The standalone WebGL2 engine is not the active application renderer.
 
 ## Deployment
@@ -42,7 +45,7 @@ Updated: 2026-12-02
 
 - `npm run build` — passed.
 - `npm run lint -- src` — passed.
-- `npm test` — solar reference tests passed.
+- `npm test` — solar and mission-clock tests passed (7 tests).
 - `npm ci` with npm 10.9.2 — passed in an isolated clean directory using the
   committed lockfile; the running local dev server held a native file open in
   the workspace, preventing an in-place clean install.

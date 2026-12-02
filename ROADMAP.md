@@ -38,9 +38,10 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 - [x] One shared clock drives UTC display, scrub, pause/resume, 1×/60×/3600×
   playback, reset-to-live, and Cesium scene time. Browser-verified on the
   production build preview.
+- [x] Focused tests cover pause/resume, accelerated stepping, scrub/reset, and
+  invalid values, including a zero-timestamp reset baseline.
 - [ ] Connect future propagation, ground tracks, and environmental layers to
   the same clock.
-- [ ] Add focused automated tests for clock transitions and lifecycle.
 
 ## M6–M11 — Intelligence and integrations
 
@@ -73,9 +74,8 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 
 - [~] Build, lint, production-preview browser checks, and handoff documents
   are maintained.
-- [~] Vitest and focused solar-position reference tests are configured; add
-  tests for clock transitions, provider parsing, and critical lifecycle
-  regressions.
+- [~] Vitest covers solar-position references and mission-clock transitions;
+  add provider parsing and critical lifecycle regression tests.
 - [ ] Keep screenshots, dependency attribution, and every feature status
   synchronized with verified behavior.
 

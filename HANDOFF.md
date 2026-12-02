@@ -20,9 +20,12 @@ before making changes.
 - M3 fixes the solar right-ascension calculation and adds focused equinox and
   solstice reference tests. The model is approximate and only intended for
   visual lighting.
+- Vitest covers solar references and mission-clock transitions, including
+  pause/resume, accelerated stepping, scrub/reset, invalid input, and a
+  zero-timestamp reset baseline.
 - `npm test`, `npm run build`, `npm run lint -- src`, and a clean npm 10.9.2
-  install from the lockfile pass. The root clean-install attempt was blocked
-  because the user's Vite dev server on port 4173 had a native file open.
+  install from the lockfile pass. The workspace dependencies were restored
+  after a root `npm ci` collided with the user's running Vite server.
 - README and Odyssey status/handoff documents describe the current behavior.
 
 ## Commands
@@ -62,7 +65,8 @@ development servers.
    while mission time changes.
 2. Measure renderer/UI performance on representative hardware; do not claim a
    numeric improvement without a baseline.
-3. Resolve provider connectivity and CORS constraints before adding an
+3. Add simulation-loop lifecycle tests and a measured performance baseline.
+4. Resolve provider connectivity and CORS constraints before adding an
    attributed TLE/OMM and SGP4 integration; do not label demo targets as live.
 
 No live-data providers or measured FPS baseline are available. Continue
