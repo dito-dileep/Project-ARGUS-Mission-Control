@@ -29,8 +29,14 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  min-width: 0;
   max-width: 420px;
   margin: 0 auto;
+}
+
+.status {
+  display: flex;
+  min-width: 0;
 }
 
 .searchField {
@@ -38,6 +44,7 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
+  min-width: 0;
   max-width: 360px;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
@@ -72,7 +79,11 @@
 
 .searchPlaceholder {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .searchKbd {
@@ -120,11 +131,49 @@
 }
 
 @media (max-width: 768px) {
+  .topbar {
+    height: auto;
+    min-height: 44px;
+  }
+
   .title {
     display: none;
   }
 
   .center {
     max-width: none;
+  }
+
+  .searchField,
+  .iconButton {
+    min-height: 44px;
+  }
+
+  .iconButton {
+    width: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+
+  .left {
+    gap: var(--space-2);
+  }
+
+  .status,
+  .searchKbd {
+    display: none;
+  }
+
+  .right {
+    gap: var(--space-1);
+  }
+
+  .searchField {
+    padding-inline: var(--space-2);
   }
 }

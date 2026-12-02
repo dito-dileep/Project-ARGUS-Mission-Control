@@ -78,8 +78,12 @@ export function Sidebar({ active = 'globe' }: SidebarProps): React.JSX.Element {
       role="navigation"
       aria-label="Modules"
       data-expanded={expanded}
-      onMouseEnter={() => setExpanded(true)}
-      onMouseLeave={() => setExpanded(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setExpanded(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setExpanded(false);
+      }}
     >
       <div className={styles.panel}>
         <div className={`${styles.iconShell} argus-glass`} aria-hidden={expanded}>

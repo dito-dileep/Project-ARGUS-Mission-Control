@@ -53,12 +53,14 @@ export function TopBar({
       </div>
 
       <div className={styles.right}>
-        <StatusChip
-          level={isReady ? 'ok' : 'info'}
-          label={isReady ? 'Mission' : 'Boot'}
-          detail={isReady ? 'Ready' : mission.label}
-          pulse={!isReady}
-        />
+        <div className={styles.status}>
+          <StatusChip
+            level={isReady ? 'ok' : 'info'}
+            label={isReady ? 'Mission' : 'Boot'}
+            detail={isReady ? 'Ready' : mission.label}
+            pulse={!isReady}
+          />
+        </div>
 
         <button
           type="button"

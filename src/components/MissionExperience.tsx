@@ -131,7 +131,7 @@ export function MissionExperience(): React.JSX.Element {
           <button type="button" className={styles.primaryAction} onClick={() => focusMission(activeMission)}>
             Track {activeMission.name}<span aria-hidden="true">↗</span>
           </button>
-          <button type="button" className={styles.ghostAction} onClick={returnHome}>Reset view</button>
+          <button type="button" className={styles.ghostAction} onClick={returnHome} aria-label="Reset view">Reset view</button>
         </div>
       </div>
 
