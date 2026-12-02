@@ -105,6 +105,7 @@ export function RenderHost({
         missionBoot?.onMissionReady();
 
       } catch (error: unknown) {
+        if (disposed) return;
         core.getLogger().error('RenderHost: boot sequence failed.', {
           error: error instanceof Error ? error.message : String(error),
         });

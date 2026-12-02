@@ -103,7 +103,7 @@ export class CesiumAdapter implements RendererInterface {
     this.mountedContainerId = containerId;
     this.initialViewConfig = initialViewConfig;
 
-    this.viewer = new Viewer(container, {
+    const viewer = new Viewer(container, {
       animation: false,
       timeline: false,
       baseLayerPicker: false,
@@ -121,10 +121,11 @@ export class CesiumAdapter implements RendererInterface {
       requestRenderMode: true,
       maximumRenderTimeChange: 60,
     });
-    this.viewer.clock.shouldAnimate = false;
+    this.viewer = viewer;
+    viewer.clock.shouldAnimate = false;
 
     // Earth content is theme-independent — fixed deep-space backdrop.
-    this.viewer.scene.backgroundColor = Color.fromCssColorString('#000000');
+    viewer.scene.backgroundColor = Color.fromCssColorString('#000000');
     container.style.backgroundColor = '#000000';
 
     this.applyLayerStates();
@@ -135,7 +136,9 @@ export class CesiumAdapter implements RendererInterface {
     const view = initialViewConfig?.camera ?? DEFAULT_HOME;
     const worldTime = initialViewConfig?.worldTime ?? view.currentTime;
     await this.applyViewState(view, 0);
-    this.viewer.clock.currentTime = JulianDate.fromDate(new Date(worldTime));
+    if (this.viewer !== viewer || viewer.isDestroyed()) return;
+
+    viewer.clock.currentTime = JulianDate.fromDate(new Date(worldTime));
     this.setLighting({ utcSeconds: worldTime / 1000 });
   }
 
@@ -529,10 +532,10 @@ export class CesiumAdapter implements RendererInterface {
 
     await viewer.camera.flyTo(flyOptions);
 
-    if (!this.viewer || this.viewer.isDestroyed()) return;
+    if (this.viewer !== viewer || viewer.isDestroyed()) return;
 
     if (state.currentTime) {
-      this.viewer.clock.currentTime = JulianDate.fromDate(new Date(state.currentTime));
+      viewer.clock.currentTime = JulianDate.fromDate(new Date(state.currentTime));
       this.setLighting({ utcSeconds: state.currentTime / 1000 });
     }
   }

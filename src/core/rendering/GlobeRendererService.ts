@@ -48,14 +48,18 @@ export class GlobeRendererService {
   public async initializeView(initialConfig?: InitialViewConfig): Promise<void> {
     if (this.renderer) return;
 
-    this.renderer = this.rendererProvider();
+    const renderer = this.rendererProvider();
+    this.renderer = renderer;
     try {
-      await this.renderer.mount(this.containerElementId, initialConfig);
+      await renderer.mount(this.containerElementId, initialConfig);
+      if (this.renderer !== renderer) return;
+
       this.bus.publish(asEventName('renderer:mounted'), {
-        name: this.renderer.name,
+        name: renderer.name,
         containerId: this.containerElementId,
       });
     } catch (error) {
+      if (this.renderer !== renderer) return;
       this.renderer = null;
       throw error;
     }
