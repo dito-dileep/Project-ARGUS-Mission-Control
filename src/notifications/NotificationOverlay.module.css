@@ -1,0 +1,141 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-notification);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--notification-gap);
+  padding: var(--space-4);
+  padding-top: calc(var(--layout-topbar-height) + var(--space-4));
+}
+
+.notification {
+  pointer-events: auto;
+  width: var(--notification-width);
+  background-color: var(--color-bg-elevated);
+  border: var(--window-border);
+  border-radius: var(--window-radius);
+  box-shadow: var(--window-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  animation: slide-in var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+.notification[data-kind='info'] {
+  border-left: 3px solid var(--color-status-info);
+}
+.notification[data-kind='success'] {
+  border-left: 3px solid var(--color-status-ok);
+}
+.notification[data-kind='warning'] {
+  border-left: 3px solid var(--color-status-warn);
+}
+.notification[data-kind='error'] {
+  border-left: 3px solid var(--color-status-error);
+}
+.notification[data-kind='progress'] {
+  border-left: 3px solid var(--color-status-progress);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.source {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-tertiary);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.message {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-snug);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.action {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.action:hover {
+  background-color: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-default);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background-color: var(--color-status-progress);
+  transition: width var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+.dismiss {
+  font-size: var(--font-size-md);
+  line-height: 1;
+  color: var(--color-text-tertiary);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.dismiss:hover {
+  color: var(--color-text-primary);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
+  }
+  .progressBar {
+    transition: none;
+  }
+}

@@ -1,0 +1,165 @@
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--color-renderer-bg);
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+}
+
+.zone[data-zone='center'] {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+}
+
+.floatingPanel {
+  position: absolute;
+  z-index: calc(var(--z-dock) + 1);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--layout-floating-radius);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity var(--motion-duration-cinematic) var(--motion-easing-enter),
+    transform var(--motion-duration-cinematic) var(--motion-easing-spring);
+  will-change: opacity, transform;
+}
+
+.floatingPanel[data-zone='right'] {
+  top: calc(var(--layout-topbar-height) + var(--layout-chrome-inset) + var(--space-4));
+  right: var(--layout-chrome-inset);
+  bottom: calc(var(--layout-statusbar-height) + var(--layout-chrome-inset) + var(--space-8));
+  width: var(--layout-dock-right-width);
+}
+
+.floatingPanel[data-zone='left'] {
+  top: calc(var(--layout-topbar-height) + var(--layout-chrome-inset) + var(--space-4));
+  left: calc(var(--layout-sidebar-width) + var(--layout-chrome-inset) + var(--space-6));
+  bottom: calc(var(--layout-statusbar-height) + var(--layout-chrome-inset) + var(--space-8));
+  width: var(--layout-dock-left-width);
+}
+
+.floatingPanel[data-zone='bottom'] {
+  left: calc(var(--layout-sidebar-width) + var(--layout-chrome-inset) + var(--space-6));
+  right: calc(var(--layout-dock-right-width) + var(--layout-chrome-inset) + var(--space-4));
+  bottom: calc(var(--layout-statusbar-height) + var(--layout-chrome-inset) + var(--space-6));
+  height: var(--layout-dock-bottom-height);
+  transform: translateY(16px);
+}
+
+.shell[data-interface-ready='true'] .floatingPanel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.shell[data-interface-ready='true'] .floatingPanel[data-zone='bottom'] {
+  transform: translateY(0);
+}
+
+.shell[data-interface-ready='true'] .floatingPanel[data-zone='right'] {
+  transition-delay: 180ms;
+}
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--layout-titlebar-height);
+  padding: var(--space-1) var(--space-2) 0;
+  gap: var(--space-1);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--type-caption-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.tab:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-hover);
+}
+
+.tab[data-active='true'] {
+  color: var(--color-text-primary);
+  background: var(--color-bg-input);
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.panelTitle {
+  font-size: var(--type-section-size);
+  font-weight: var(--type-section-weight);
+  letter-spacing: var(--type-section-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.panelBody {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-3);
+}
+
+.collapseToggle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-tertiary);
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-spring);
+}
+
+.collapseToggle:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-hover);
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingPanel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .floatingPanel[data-zone='right'] {
+    width: min(var(--layout-dock-right-width), 42vw);
+  }
+}

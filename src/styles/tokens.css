@@ -1,0 +1,266 @@
+/* ============================================================================
+ * ARGUS — Global Theme Tokens
+ *
+ * Static layout/typography/motion tokens live here. Color tokens are
+ * applied at runtime by the ThemeManager (src/theme/theme-manager.ts),
+ * which writes `--color-*` properties onto documentElement. The fallback
+ * values declared here match the canonical dark theme; if the ThemeManager
+ * is disabled, the app still renders coherently.
+ *
+ * Component styles MUST consume these variables; hardcoded colors / sizes
+ * are not allowed.
+ * ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+   * Renderer — theme-independent (Earth is content, not UI chrome)
+   * ---------------------------------------------------------------------- */
+  --color-renderer-bg: #000000;
+  --color-renderer-vignette: rgba(0, 0, 0, 0.35);
+
+  /* ------------------------------------------------------------------------
+   * Color — Surfaces
+   * Applied at runtime by the ThemeManager. Fallbacks match Mission Dark.
+   * ---------------------------------------------------------------------- */
+  --color-bg-base: #05070b;
+  --color-bg-canvas: #0a0e15;
+  --color-bg-surface: #0f141c;
+  --color-bg-elevated: #141a24;
+  --color-bg-overlay: rgba(5, 7, 11, 0.72);
+
+  /* Borders & dividers */
+  --color-border-subtle: rgba(255, 255, 255, 0.04);
+  --color-border-default: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-accent: rgba(120, 168, 220, 0.32);
+
+  /* Text */
+  --color-text-primary: #e6ebf2;
+  --color-text-secondary: #9aa4b2;
+  --color-text-tertiary: #5d6675;
+  --color-text-disabled: #3a414d;
+  --color-text-inverse: #0a0e15;
+
+  /* Brand & status (muted, engineering-grade) */
+  --color-accent: #6ea2d6;
+  --color-accent-strong: #8ab9e8;
+  --color-accent-muted: rgba(110, 162, 214, 0.14);
+
+  --color-status-ok: #4cc38a;
+  --color-status-warn: #d9a85a;
+  --color-status-error: #d96a6a;
+  --color-status-info: #6ea2d6;
+  --color-status-progress: #8ab9e8;
+
+  /* Interactive surfaces */
+  --color-bg-input: rgba(255, 255, 255, 0.03);
+  --color-bg-input-hover: rgba(255, 255, 255, 0.06);
+  --color-bg-hover: rgba(255, 255, 255, 0.04);
+  --color-bg-active: rgba(110, 162, 214, 0.12);
+  --color-text-muted: #7a8699;
+
+  /* ------------------------------------------------------------------------
+   * Spacing — 4px scale (engineering convention)
+   * ---------------------------------------------------------------------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* ------------------------------------------------------------------------
+   * Radius
+   * ---------------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+
+  /* ------------------------------------------------------------------------
+   * Typography
+   * ---------------------------------------------------------------------- */
+  --font-family-sans:
+    'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono:
+    'JetBrains Mono', 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --font-size-2xs: 10px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 40px;
+  --font-size-display: 64px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+  --letter-spacing-wider: 0.08em;
+  --letter-spacing-widest: 0.18em;
+
+  /* ------------------------------------------------------------------------
+   * Shadows (subtle, layered)
+   * ---------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* ------------------------------------------------------------------------
+   * Motion — expanded token scale (Phase A1)
+   * ---------------------------------------------------------------------- */
+  --motion-duration-micro: 80ms;
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-moderate: 320ms;
+  --motion-duration-slow: 480ms;
+  --motion-duration-deliberate: 640ms;
+  --motion-duration-cinematic: 1200ms;
+  --motion-duration-boot: 1400ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --motion-easing-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --motion-easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Legacy aliases */
+  --motion-fast: var(--motion-duration-fast);
+
+  /* ------------------------------------------------------------------------
+   * Z-index scale
+   * ---------------------------------------------------------------------- */
+  --z-base: 0;
+  --z-content: 10;
+  --z-dock: 20;
+  --z-floating-window: 100;
+  --z-overlay: 200;
+  --z-modal: 1000;
+  --z-toast: 2000;
+  --z-notification: 3000;
+
+  /* ------------------------------------------------------------------------
+   * Glass material — unified across shell (theme-aware via color-mix)
+   * ---------------------------------------------------------------------- */
+  --glass-blur-sm: 12px;
+  --glass-blur: 20px;
+  --glass-blur-lg: 28px;
+  --glass-saturate: 1.2;
+  --glass-bg: color-mix(in srgb, var(--color-bg-elevated) 72%, transparent);
+  --glass-bg-subtle: color-mix(in srgb, var(--color-bg-surface) 58%, transparent);
+  --glass-bg-elevated: color-mix(in srgb, var(--color-bg-elevated) 82%, transparent);
+  --glass-border-color: color-mix(in srgb, var(--color-border-default) 80%, transparent);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --glass-shadow-elevated: 0 16px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Legacy aliases */
+  --glass-opacity: 0.72;
+  --glass-border: var(--glass-border-color);
+  --elevation-1: var(--glass-shadow-subtle);
+  --elevation-2: var(--glass-shadow);
+  --elevation-3: var(--glass-shadow-elevated);
+
+  /* ------------------------------------------------------------------------
+   * Typography roles
+   * ---------------------------------------------------------------------- */
+  --type-display-size: var(--font-size-2xl);
+  --type-display-weight: var(--font-weight-semibold);
+  --type-display-tracking: var(--letter-spacing-tight);
+  --type-display-leading: var(--line-height-tight);
+
+  --type-heading-size: var(--font-size-lg);
+  --type-heading-weight: var(--font-weight-semibold);
+  --type-heading-tracking: var(--letter-spacing-tight);
+  --type-heading-leading: var(--line-height-snug);
+
+  --type-section-size: var(--font-size-xs);
+  --type-section-weight: var(--font-weight-semibold);
+  --type-section-tracking: var(--letter-spacing-wider);
+  --type-section-leading: var(--line-height-snug);
+
+  --type-body-size: var(--font-size-sm);
+  --type-body-weight: var(--font-weight-regular);
+  --type-body-leading: var(--line-height-normal);
+
+  --type-caption-size: var(--font-size-2xs);
+  --type-caption-weight: var(--font-weight-medium);
+  --type-caption-tracking: var(--letter-spacing-wide);
+  --type-caption-leading: var(--line-height-snug);
+
+  --type-mono-size: var(--font-size-xs);
+  --type-mono-leading: var(--line-height-snug);
+
+  /* ------------------------------------------------------------------------
+   * Layout — cinematic mission control (minimal chrome)
+   * ---------------------------------------------------------------------- */
+  --layout-topbar-height: 40px;
+  --layout-statusbar-height: 36px;
+  --layout-sidebar-width: 52px;
+  --layout-sidebar-expanded: 196px;
+  --layout-sidebar-width-collapsed: 52px;
+  --layout-dock-left-width: 260px;
+  --layout-dock-right-width: 300px;
+  --layout-dock-bottom-height: 200px;
+  --layout-chrome-inset: var(--space-4);
+  --layout-floating-radius: var(--radius-xl);
+  --layout-titlebar-height: 28px;
+
+  /* ------------------------------------------------------------------------
+   * Window chrome
+   * ---------------------------------------------------------------------- */
+  --window-border: 1px solid var(--color-border-default);
+  --window-radius: var(--radius-md);
+  --window-shadow: var(--shadow-md);
+
+  /* ------------------------------------------------------------------------
+   * Notification geometry
+   * ---------------------------------------------------------------------- */
+  --notification-width: 360px;
+  --notification-gap: var(--space-3);
+
+  /* ------------------------------------------------------------------------
+   * Command palette geometry
+   * ---------------------------------------------------------------------- */
+  --command-palette-max-width: 640px;
+  --command-palette-max-results: 80;
+
+  color-scheme: dark;
+}
+
+/* Honor reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-micro: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-moderate: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-deliberate: 0ms;
+    --motion-duration-cinematic: 0ms;
+    --motion-duration-boot: 0ms;
+    --motion-fast: 0ms;
+  }
+}

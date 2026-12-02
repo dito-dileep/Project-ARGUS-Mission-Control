@@ -1,0 +1,29 @@
+/* ============================================================================
+ * ARGUS — Unified Glass Material System (Phase A2)
+ * One material for panels, palette, inspector, diagnostics.
+ * GPU-friendly: backdrop-filter + opacity; no layout animation.
+ * ========================================================================== */
+
+.argus-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
+.argus-glass-subtle {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow-subtle);
+  backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+}
+
+.argus-glass-elevated {
+  background: var(--glass-bg-elevated);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--glass-shadow-elevated);
+  backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
+}

@@ -1,0 +1,85 @@
+/* ============================================================================
+ * ARGUS — Motion Utilities
+ * GPU-accelerated animation classes. Transform and opacity only.
+ * ========================================================================== */
+
+.argus-fade-in {
+  animation: argusFadeIn var(--motion-duration-base) var(--motion-easing-enter) forwards;
+}
+
+.argus-slide-up {
+  animation: argusSlideUp var(--motion-duration-moderate) var(--motion-easing-spring) forwards;
+}
+
+.argus-scale-in {
+  animation: argusScaleIn var(--motion-duration-base) var(--motion-easing-enter) forwards;
+}
+
+.argus-spring-enter {
+  animation: argusSpringEnter var(--motion-duration-moderate) var(--motion-easing-spring) forwards;
+}
+
+.argus-spring-exit {
+  animation: argusSpringExit var(--motion-duration-fast) var(--motion-easing-exit) forwards;
+}
+
+@keyframes argusFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes argusSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes argusScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes argusSpringEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes argusSpringExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argus-fade-in,
+  .argus-slide-up,
+  .argus-scale-in,
+  .argus-spring-enter,
+  .argus-spring-exit {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

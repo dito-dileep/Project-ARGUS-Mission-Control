@@ -1,0 +1,10 @@
+export { PropagationService, type PropagationOptions, type PropagationResult as LegacyPropagationResult } from './propagation-service';
+export type { PropagationOptions as PropagationServiceOptions, PropagationResult as PropagationServiceResult } from './propagation-service';
+export type { MotionState, PropagationAssignment, PropagationConfiguration, PropagationContext, PropagationDiagnosticsSnapshot, PropagationHealth, Propagator, PropagationResult, PropagatorMetadata } from './propagation-types';
+export { DEFAULT_PROPAGATION_CONFIGURATION } from './propagation-types';
+export * from './propagation-manager';
+export * from './base-propagator';
+export * from './fixed-position-propagator';
+export * from './linear-motion-propagator';
+export * from './propagation-simulation-system';
+export * from './propagation-commands';
