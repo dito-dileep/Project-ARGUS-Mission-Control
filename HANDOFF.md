@@ -51,19 +51,19 @@ development servers.
 - Targets and telemetry shown by the HUD are static demonstrations. Do not
   describe them as live satellites.
 - The user authorized publishing verified changes to `main` for Cloudflare
-  review. Push only after tests pass, then confirm Cloudflare serves the new
-  build. Do not add Copilot as a commit co-author or contributor.
+  review. Application commit `bccb5a2` is confirmed live with the updated
+  mission-time interface and corrected solar formula. Repeat the live check
+  after each future source push. Do not add Copilot as a commit co-author or
+  contributor.
 
 ## Next actions
 
-1. Verify Cloudflare completes the latest `main` deployment; the last live
-   check showed the previous UI.
-2. Verify the compact mobile card/control spacing and that Cesium stays mounted
+1. Verify the compact mobile card/control spacing and that Cesium stays mounted
    while mission time changes.
-3. Measure renderer/UI performance on representative hardware; do not claim a
+2. Measure renderer/UI performance on representative hardware; do not claim a
    numeric improvement without a baseline.
-4. Resolve provider connectivity and CORS constraints before adding an
+3. Resolve provider connectivity and CORS constraints before adding an
    attributed TLE/OMM and SGP4 integration; do not label demo targets as live.
 
-No live-data providers or measured FPS baseline are available. The Cloudflare
-deployment after the latest `main` push remains unverified.
+No live-data providers or measured FPS baseline are available. Continue
+verifying each Cloudflare deployment after future `main` pushes.

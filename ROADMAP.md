@@ -65,6 +65,8 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 - [ ] Review external inputs, storage, dependency advisories, and security
   boundaries before adding providers or server-side capabilities.
 - [x] Vite/Cloudflare Workers Static Assets configuration is present.
+- [x] Latest verified `main` application bundle was confirmed live at the
+  Cloudflare production URL with no browser console errors.
 - [ ] Verify each new production deployment from Cloudflare's build result.
 
 ## M21–M22 — Testing and handoff

@@ -12,8 +12,9 @@
 - **Validation:** `npm run build` passed; `npm run lint -- src` passed. Browser
   preview verified live advancement, pause, scrub, 60× playback, LIVE reset,
   390×844 layout, and no page errors.
-- **Deployment:** Mission-time commit `9beea27` was pushed to `main`. The live
-  Cloudflare page still showed the previous interface at the last check.
+- **Deployment:** Mission-time commit `9beea27` was pushed to `main`. The first
+  live check showed the previous interface; the later check after `bccb5a2`
+  confirmed the updated mission-time controls.
 - **Next:** Continue validating the published UI, establish a performance
   baseline, and resolve real-data provider connectivity before satellite
   integration.
@@ -29,6 +30,6 @@
   passed after the correction. Solar tests, production build, and source lint
   passed. npm 10.9.2 `ci` passed in an isolated clean directory from the
   regenerated lockfile.
-- **Deployment:** The verified solar fix is on the authorized `main` branch.
-  Cloudflare's latest deployment remains unconfirmed; the last live check
-  served the prior interface.
+- **Deployment:** Commit `bccb5a2` was pushed to `main`. A fresh Cloudflare
+  reload served the corrected solar formula and mission-time UI, with no
+  console errors or failed requests.
