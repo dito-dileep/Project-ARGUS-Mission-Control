@@ -164,6 +164,8 @@ Your site will receive a free `*.workers.dev` URL. Every subsequent push to `mai
 local change → git push origin main → Cloudflare build → live ARGUS update
 ```
 
+Use `argus` as the Worker project name for the shortest memorable default URL Cloudflare offers.
+
 No domain or VPS is required. A custom domain is optional and is the only part that would normally cost money. Cloudflare Workers Builds documents Git-connected automatic deployments, while `wrangler.jsonc` tells the Worker to serve the Vite `dist` output. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Static assets configuration](https://developers.cloudflare.com/workers/static-assets/)
 
 > **Before future API work:** do not commit API keys. Add them as Cloudflare environment variables and restrict browser-visible tokens to the deployed domains when the provider supports it.

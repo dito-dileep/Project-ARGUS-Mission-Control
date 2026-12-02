@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "project-argus-mission-control",
+  "name": "argus",
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./dist",
