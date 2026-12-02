@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Made asynchronous Cesium startup safe during React StrictMode cleanup, so a
+  cancelled mount cannot report a stale renderer as mounted. Active mount
+  failures remain visible; regression tests cover both cases.
 - Improved compact-screen navigation and mission controls with touch-sized
   targets, a scrollable mission sheet, and touch-safe sidebar behavior.
 - Verified production browser layouts at six phone sizes (320×568 through

@@ -10,6 +10,8 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
   always-running status-dot pulse to an approximately 4 FPS idle cadence;
   removing it returned the warmed preview to approximately 60 FPS. This is a
   tool-specific result, not a representative hardware baseline.
+- [x] Cancelled Cesium mounts now remain safe across React StrictMode cleanup;
+  regression tests verify cancellation and preserve active startup errors.
 - [ ] Record representative desktop/mobile performance baselines.
 - [ ] Audit major React render paths and long tasks.
 
@@ -91,7 +93,8 @@ Status: `[ ]` not started · `[~]` in progress · `[x]` implemented and verified
 
 The shared mission clock and validated approximate solar direction are on
 `main`, along with browser-verified compact-screen controls. Next, test on
-physical mobile devices, measure performance on representative hardware, and
-resolve provider connectivity before implementing a small, genuinely sourced
-satellite catalog slice with tested propagation rather than adding simulated
-feeds.
+physical mobile devices and collect a foreground performance baseline. The
+available integrated browser tab was hidden and throttled `requestAnimationFrame`,
+so its reading is not valid performance evidence. Then resolve provider
+connectivity before implementing a small, genuinely sourced satellite catalog
+slice with tested propagation rather than adding simulated feeds.

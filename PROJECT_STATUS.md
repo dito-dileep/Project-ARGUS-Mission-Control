@@ -8,7 +8,7 @@ Updated: 2026-12-02
 - Product state: functional but incomplete development build.
 - Current branch: `main`
 - Current milestones: M3 solar-position validation, M5 shared mission time,
-  and M17 mobile usability.
+  M17 mobile usability, and M1 renderer responsiveness.
 
 ## Working and verified
 
@@ -34,6 +34,10 @@ Updated: 2026-12-02
 - Production browser check reported no console errors or failed requests.
   These are browser-emulation results; physical iOS/Android testing is still
   outstanding.
+- React StrictMode cleanup no longer races an in-progress Cesium mount. The
+  development app reaches the ready state without the previous stale boot
+  error; tests verify cancelled mounts are ignored while active mount failures
+  still propagate.
 
 ## Incomplete / limitations
 
@@ -42,7 +46,9 @@ Updated: 2026-12-02
 - The solar calculation is a simplified visual model, not an ephemeris for
   scientific or navigational use.
 - Provider parsing tests and representative desktop/mobile FPS baselines are
-  not yet available.
+  not yet available. The integrated browser session reported
+  `visibilityState: hidden`, which throttles animation frames; that reading is
+  not a valid foreground FPS baseline.
 - Physical-device mobile testing has not been performed.
 - The standalone WebGL2 engine is not the active application renderer.
 
@@ -56,13 +62,15 @@ Updated: 2026-12-02
   the browser check reported no console errors or failed requests. The prior
   warmed-browser FPS result remains a tool-specific measurement, not a
   representative hardware baseline.
+- Renderer lifecycle fix `3975b5a` is on `main`; after the push, Cloudflare
+  returned HTTP 200 and the production page loaded without browser errors.
 
 ## Validation
 
 - `npm run build` — passed.
 - `npm run lint -- src` — passed.
-- `npm test` — solar, mission-clock, and simulation-loop tests passed
-  (9 tests).
+- `npm test` — solar, mission-clock, simulation-loop, and renderer lifecycle
+  tests passed (11 tests).
 - `npm ci` with npm 10.9.2 — passed in an isolated clean directory using the
   committed lockfile; the running local dev server held a native file open in
   the workspace, preventing an in-place clean install.

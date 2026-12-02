@@ -35,6 +35,12 @@ before making changes.
   hover. Production browser checks covered six phone sizes, touch slider scrub
   to +8.25h, LIVE reset to 0, and sidebar tapping, with no overflow, console
   errors, or failed requests. Physical-device testing remains outstanding.
+- Renderer initialization now handles React StrictMode's async setup/cleanup
+  cycle without a stale Cesium mount error. A lifecycle regression test covers
+  cancellation and confirms active mount failures still surface.
+- The integrated browser reported `visibilityState: hidden`; its approximately
+  2 FPS `requestAnimationFrame` result is background throttling, not a valid
+  performance baseline. Do not treat it as a product measurement.
 - `npm test`, `npm run build`, `npm run lint -- src`, and a clean npm 10.9.2
   install from the lockfile pass. The workspace dependencies were restored
   after a root `npm ci` collided with the user's running Vite server.
@@ -74,8 +80,9 @@ development servers.
 
 1. Verify the mobile experience on physical iOS and Android devices, then
    continue keyboard/accessibility checks.
-2. Record renderer/UI performance baselines on representative desktop and
-   mobile hardware; the integrated-browser measurement is not representative.
+2. Record a renderer/UI performance baseline in a visible foreground tab, then
+   on representative desktop and mobile hardware. Hidden-tab animation-frame
+   readings are throttled and invalid.
 3. Resolve provider connectivity and CORS constraints before adding an
    attributed TLE/OMM and SGP4 integration; do not label demo targets as live.
 

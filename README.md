@@ -38,6 +38,7 @@
   sheet, and touch targets sized for comfortable tapping.
 - **Keep the planet in focus** — inactive modules and developer diagnostics stay out of the production interface.
 - **Respect device resources** — static scenes render on demand, grid geometry is created only when needed, hover picking is throttled, and status cues avoid perpetual animation.
+- **Start reliably in development** — in-flight Cesium setup now cancels cleanly when React StrictMode remounts the renderer host.
 - **Use the command palette** — press `Ctrl+K` (`⌘K` on macOS) to open available commands.
 
 Mobile layouts were browser-emulated at six sizes from 320×568 to 430×932.
