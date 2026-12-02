@@ -140,32 +140,31 @@ npm run preview
 
 ## Deployment
 
-### Recommended: Cloudflare Pages — ₹0/month
+### Recommended: Cloudflare Workers Builds — ₹0/month
 
-ARGUS is a static Vite frontend today, so it can live at no cost on Cloudflare Pages. Link the GitHub repository once and Cloudflare will build and publish every new push to `main`.
+ARGUS is a static Vite frontend today, so it can live at no cost on Cloudflare Workers Static Assets. Link the GitHub repository once and Cloudflare will build and publish every new push to `main`.
 
 1. Create or sign in to a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
-2. Open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Open **Workers & Pages** → **Create** → **GitHub**.
 3. Authorize GitHub and select `dito-dileep/Project-ARGUS-Mission-Control`.
 4. Use the following build settings:
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
-| Framework preset | `Vite` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
 
 5. Select **Save and Deploy**.
 
-Your site will receive a free `*.pages.dev` URL. Every subsequent push to `main` follows this path:
+Your site will receive a free `*.workers.dev` URL. Every subsequent push to `main` follows this path:
 
 ```text
 local change → git push origin main → Cloudflare build → live ARGUS update
 ```
 
-No domain or VPS is required. A custom domain is optional and is the only part that would normally cost money. Cloudflare’s Git integration documents automatic deployments for each push, and its Vite build configuration uses `npm run build` with `dist` output. [Cloudflare Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Cloudflare build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+No domain or VPS is required. A custom domain is optional and is the only part that would normally cost money. Cloudflare Workers Builds documents Git-connected automatic deployments, while `wrangler.jsonc` tells the Worker to serve the Vite `dist` output. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Static assets configuration](https://developers.cloudflare.com/workers/static-assets/)
 
 > **Before future API work:** do not commit API keys. Add them as Cloudflare environment variables and restrict browser-visible tokens to the deployed domains when the provider supports it.
 
