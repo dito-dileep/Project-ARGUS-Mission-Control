@@ -54,10 +54,10 @@ development servers.
 - Targets and telemetry shown by the HUD are static demonstrations. Do not
   describe them as live satellites.
 - The user authorized publishing verified changes to `main` for Cloudflare
-  review. Application commit `bccb5a2` is confirmed live with the updated
-  mission-time interface and corrected solar formula. Repeat the live check
-  after each future source push. Do not add Copilot as a commit co-author or
-  contributor.
+  review. Application commit `4e76264` is confirmed live with the updated
+  mission-time interface, corrected solar formula, and clock reset guard.
+  Repeat the live check after each future source push. Do not add Copilot as a
+  commit co-author or contributor.
 
 ## Next actions
 

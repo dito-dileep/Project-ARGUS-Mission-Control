@@ -36,10 +36,10 @@ Updated: 2026-12-02
 
 - Production URL: https://argus.ditodileep.workers.dev/
 - Hosting: Cloudflare Workers Static Assets using `dist/`.
-- Application commit `bccb5a2` is on `main` and verified live: the mission-time
-  controls render, the served JavaScript contains the corrected solar
-  right-ascension formula, and a fresh browser reload reported no console or
-  failed-request errors.
+- Application commit `4e76264` is on `main` and verified live: mission-time
+  controls render, the served bundle includes the corrected solar formula and
+  zero-timestamp clock guard, and a fresh browser reload reported no console
+  or failed-request errors.
 
 ## Validation
 
@@ -51,8 +51,8 @@ Updated: 2026-12-02
   the workspace, preventing an in-place clean install.
 - `git diff --check` — passed after source and documentation updates.
 - Browser preview — clock and responsive controls passed; no page errors.
-- Cloudflare production smoke check after `bccb5a2` — mission-time controls
-  visible; corrected solar formula present in the served bundle; no browser
-  console errors or failed requests.
+- Cloudflare production smoke check after `4e76264` — mission-time controls
+  visible; corrected solar formula and zero-time reset guard present in the
+  served bundle; no browser console errors or failed requests.
 
 See [ROADMAP.md](./ROADMAP.md) and [HANDOFF.md](./HANDOFF.md) for next steps.

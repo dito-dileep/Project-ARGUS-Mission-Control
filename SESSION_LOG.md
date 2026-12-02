@@ -30,9 +30,9 @@
   passed after the correction. Solar tests, production build, and source lint
   passed. npm 10.9.2 `ci` passed in an isolated clean directory from the
   regenerated lockfile.
-- **Deployment:** Commit `bccb5a2` was pushed to `main`. A fresh Cloudflare
-  reload served the corrected solar formula and mission-time UI, with no
-  console errors or failed requests.
+- **Deployment:** Commit `4e76264` was pushed to `main`. A fresh Cloudflare
+  reload served the corrected solar formula and clock reset guard. The
+  mission-time UI loaded with no console errors or failed requests.
 
 ## 2026-12-02 — Mission-clock regression tests
 
@@ -43,5 +43,6 @@
   baseline initialization to distinguish `undefined` from a valid zero.
 - **Validation:** The solar and mission-clock test suites pass together; build,
   lint, and clean npm 10.9.2 install are also verified for this branch.
-- **Deployment:** The previously verified live baseline is `bccb5a2`; confirm
-  Cloudflare serves this source change after its authorized `main` push.
+- **Deployment:** Commit `4e76264` is live on Cloudflare. The deployed bundle
+  contains the zero-timestamp guard; the mission-time controls load without
+  console errors or failed requests.
